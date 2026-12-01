@@ -12,8 +12,9 @@ Sito statico del festival di fotografia contemporanea Welcome Home (Campobasso),
 
 ## Vincoli
 - GitHub Pages: niente codice lato server (`mail.php` non funziona).
-- Interruttore "sito chiuso": `js/site-status.js` (parametro `STATO_SITO` = "disponibile" | "chiuso"), incluso in modo sincrono come `/js/site-status.js` nell'`<head>` di ogni pagina, prima degli altri script. `?preview` nell'URL lo bypassa. Hosting: GitHub Pages su welcomehomefestival.github.io (root, nessun CNAME) → percorsi assoluti `/` validi; cache ~10 min.
+- Interruttore "sito chiuso": `js/site-status.js` (parametro `STATO_SITO` = "disponibile" | "chiuso"; `DATA_APERTURA` facoltativa = riapertura automatica con conto alla rovescia in eventsEnd.html), incluso in modo sincrono come `/js/site-status.js` nell'`<head>` di ogni pagina, prima degli altri script. `?preview` nell'URL lo bypassa. Hosting: GitHub Pages su welcomehomefestival.github.io (root, nessun CNAME) → percorsi assoluti `/` validi; cache ~10 min.
 - `portfolio.html` (Artists): blocco `.artist-featured` per Mino Pasqualone + griglia `.artists-grid` di card generiche `.artist-card` (segnaposto con `.is-placeholder`). Istruzioni per aggiungere un artista nel commento HTML sopra la griglia. Nessuna Isotope su questa pagina.
+- `events.html`: gli eventi stanno in `js/events-data.js` (lista `EVENTI`, istruzioni in testa al file) e li disegna `js/events.js` dentro `<ol class="events-list">` (ordinati, solo da oggi in poi; `?eventi=tutti` per vederli tutti). Senza eventi futuri compare da sola `.events-empty` (CSS `:has`). `check-site.sh` valida anche il file eventi.
 - `index.html` (carosello Owl `.portfolio-slider`): slide Mino `.is-featured` con badge + slide segnaposto minimal `.slide-placeholder` (istruzioni nel commento HTML). Fade-in WOW sul contenitore del carosello, non sulle slide (Owl le clona). Le immagini `images/portfolio/1-11,13.webp` non sono più usate.
 
 ## Lettura efficiente dei file grandi

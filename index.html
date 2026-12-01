@@ -20,8 +20,8 @@
     <link rel="stylesheet" href="css/plugins/owl.carousel.min.css">
     <link rel="stylesheet" href="css/plugins/owl.theme.default.min.css">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="preload" as="image" href="images/slider/01-mobile.webp" media="(max-width: 767px)" fetchpriority="high">
-    <link rel="preload" as="image" href="images/slider/01.webp" media="(min-width: 768px)" fetchpriority="high">
+    <link rel="preload" as="image" href="images/slider/hero-vocazione-mobile.webp" media="(max-width: 767px)" fetchpriority="high">
+    <link rel="preload" as="image" href="images/slider/hero-vocazione.webp" media="(min-width: 768px)" fetchpriority="high">
 </head>
 
 <body>
@@ -79,64 +79,82 @@
         <div class="container">
             <div class="row justify-content-center mb-60">
                 <div class="col-md-12 text-center">
-                    <h1 class="wow" data-splitting>Artists</h1>
+                    <h6 class="wow" data-splitting>Artista in evidenza</h6>
+                    <h1 class="wow" data-splitting>Mino Pasqualone</h1>
+                    <p class="works-subtitle wow fadeInUp" data-wow-delay="0.2s">Caravaggio 2020</p>
                 </div>
             </div>
             <!-- Fade-in allo scroll sul contenitore (non sulle slide: Owl le clona per il loop) -->
             <div class="row mb-4 wow fadeInUp" data-wow-delay="0.2s">
                 <div class="col-md-12">
-                    <div class="owl-carousel owl-theme portfolio-slider">
-
-                        <!-- Artista in evidenza -->
-                        <div class="item is-featured">
-                            <a href="https://www.instagram.com/minopasqualone/" target="_blank" rel="noopener">
-                                <img src="images/portfolio/12.webp" alt="Opera di Mino Pasqualone" width="1210" height="1808" loading="lazy">
-                                <span class="slide-badge">In evidenza</span>
-                                <span class="hover-text">Mino Pasqualone</span>
+                    <!--
+                      SLIDE OPERA – ogni slide apre la Gallery direttamente sull'opera (gallery.html#NOME-FILE).
+                      Per cambiare le opere usa i file di images/gallery/thumbs/ (stesso NOME della gallery):
+                      <div class="item">
+                          <a href="gallery.html#NOME">
+                              <span class="slide-media"><img src="images/gallery/thumbs/NOME.webp" width="L" height="A" alt="Mino Pasqualone, Titolo" loading="lazy" decoding="async"></span>
+                              <span class="slide-caption">Titolo</span>
+                          </a>
+                      </div>
+                    -->
+                    <div class="owl-carousel owl-theme portfolio-slider works-slider">
+                        <div class="item">
+                            <a href="gallery.html#vocazione-di-san-matteo">
+                                <span class="slide-media"><img src="images/gallery/thumbs/vocazione-di-san-matteo.webp" width="900" height="764" alt="Mino Pasqualone, Vocazione di San Matteo" loading="lazy" decoding="async"></span>
+                                <span class="slide-caption">Vocazione di San Matteo</span>
                             </a>
                         </div>
-
-                        <!--
-                          SLIDE ARTISTA – per aggiungere un artista sostituisci una slide segnaposto con:
-                          <div class="item">
-                              <a href="https://www.instagram.com/..." target="_blank" rel="noopener">
-                                  <img src="images/portfolio/NOME.webp" alt="Opera di NOME COGNOME">
-                                  <span class="hover-text">Nome Cognome</span>
-                              </a>
-                          </div>
-                        -->
-                        <div class="item is-placeholder">
-                            <div class="slide-placeholder" aria-disabled="true">
-                                <span class="slide-placeholder-label">In arrivo</span>
-                            </div>
+                        <div class="item">
+                            <a href="gallery.html#resurrezione-di-lazzaro">
+                                <span class="slide-media"><img src="images/gallery/thumbs/resurrezione-di-lazzaro.webp" width="804" height="1100" alt="Mino Pasqualone, Resurrezione di Lazzaro" loading="lazy" decoding="async"></span>
+                                <span class="slide-caption">Resurrezione di Lazzaro</span>
+                            </a>
                         </div>
-                        <div class="item is-placeholder">
-                            <div class="slide-placeholder" aria-disabled="true">
-                                <span class="slide-placeholder-label">In arrivo</span>
-                            </div>
+                        <div class="item">
+                            <a href="gallery.html#bacchino-malato">
+                                <span class="slide-media"><img src="images/gallery/thumbs/bacchino-malato.webp" width="810" height="1100" alt="Mino Pasqualone, Bacchino malato" loading="lazy" decoding="async"></span>
+                                <span class="slide-caption">Bacchino malato</span>
+                            </a>
                         </div>
-                        <div class="item is-placeholder">
-                            <div class="slide-placeholder" aria-disabled="true">
-                                <span class="slide-placeholder-label">In arrivo</span>
-                            </div>
+                        <div class="item">
+                            <a href="gallery.html#nativita">
+                                <span class="slide-media"><img src="images/gallery/thumbs/nativita.webp" width="746" height="1100" alt="Mino Pasqualone, Natività" loading="lazy" decoding="async"></span>
+                                <span class="slide-caption">Natività</span>
+                            </a>
                         </div>
-                        <div class="item is-placeholder">
-                            <div class="slide-placeholder" aria-disabled="true">
-                                <span class="slide-placeholder-label">In arrivo</span>
-                            </div>
+                        <div class="item">
+                            <a href="gallery.html#cattura-di-cristo">
+                                <span class="slide-media"><img src="images/gallery/thumbs/cattura-di-cristo.webp" width="900" height="651" alt="Mino Pasqualone, Cattura di Cristo" loading="lazy" decoding="async"></span>
+                                <span class="slide-caption">Cattura di Cristo</span>
+                            </a>
                         </div>
-                        <div class="item is-placeholder">
-                            <div class="slide-placeholder" aria-disabled="true">
-                                <span class="slide-placeholder-label">In arrivo</span>
-                            </div>
+                        <div class="item">
+                            <a href="gallery.html#giovanni-battista">
+                                <span class="slide-media"><img src="images/gallery/thumbs/giovanni-battista.webp" width="847" height="1100" alt="Mino Pasqualone, Giovanni Battista" loading="lazy" decoding="async"></span>
+                                <span class="slide-caption">Giovanni Battista</span>
+                            </a>
                         </div>
-
+                        <div class="item">
+                            <a href="gallery.html#amor-vincit-omnia">
+                                <span class="slide-media"><img src="images/gallery/thumbs/amor-vincit-omnia.webp" width="795" height="1100" alt="Mino Pasqualone, Amor Vincit Omnia" loading="lazy" decoding="async"></span>
+                                <span class="slide-caption">Amor Vincit Omnia</span>
+                            </a>
+                        </div>
+                        <div class="item">
+                            <a href="gallery.html#davide-e-golia">
+                                <span class="slide-media"><img src="images/gallery/thumbs/davide-e-golia.webp" width="880" height="1100" alt="Mino Pasqualone, Davide e Golia" loading="lazy" decoding="async"></span>
+                                <span class="slide-caption">Davide e Golia</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
             <div class="row">
-                <div class="col-md-12 text-center">
+                <div class="col-md-12 text-center works-actions">
                     <div class="btn-wrap mt-30 wow fadeInUp" data-wow-delay="0.3s">
+                        <div class="btn-link"> <a href="gallery.html">Vai alla gallery</a> <span class="btn-block color1 animation-bounce"></span> </div>
+                    </div>
+                    <div class="btn-wrap mt-30 wow fadeInUp" data-wow-delay="0.45s">
                         <div class="btn-link"> <a href="portfolio.html">Scopri gli artisti</a> <span class="btn-block color1 animation-bounce"></span> </div>
                     </div>
                 </div>

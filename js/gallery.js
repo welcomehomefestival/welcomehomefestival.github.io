@@ -130,4 +130,18 @@
         setZoom(false);
         if (triggers[current]) triggers[current].focus();
     });
+
+    // link diretto a un'opera: gallery.html#NOME-FILE (es. dal carosello della home)
+    // apre subito la modale su quell'opera
+    var slug = decodeURIComponent(window.location.hash.slice(1));
+    if (slug) {
+        for (var k = 0; k < total; k++) {
+            if (triggers[k].getAttribute('data-full') === 'images/gallery/' + slug + '.webp') {
+                triggers[k].scrollIntoView({ block: 'center' });
+                show(k);
+                modal.show();
+                break;
+            }
+        }
+    }
 })();

@@ -182,6 +182,56 @@
             }
         }
 
+        /* Conto alla rovescia (visibile solo se DATA_APERTURA è impostata in js/site-status.js) */
+        .countdown{
+            margin-top:50px;
+            opacity:0;
+            animation:fadeUp 1s ease .7s forwards;
+        }
+        .countdown[hidden]{
+            display:none;
+        }
+        .countdown-label,
+        .countdown-date{
+            display:block;
+            font-size:12px;
+            letter-spacing:4px;
+            text-transform:uppercase;
+            color:rgba(255,255,255,.55);
+        }
+        .countdown-grid{
+            display:flex;
+            justify-content:center;
+            gap:28px;
+            margin:22px 0;
+        }
+        .countdown-grid > div{
+            min-width:64px;
+        }
+        .countdown-num{
+            display:block;
+            font-size:48px;
+            font-weight:900;
+            line-height:1;
+            font-variant-numeric:tabular-nums;
+        }
+        .countdown-unit{
+            display:block;
+            margin-top:8px;
+            font-size:11px;
+            letter-spacing:3px;
+            text-transform:uppercase;
+            color:rgba(255,255,255,.55);
+        }
+        @media (max-width:430px){
+            .countdown-grid{ gap:14px; }
+            .countdown-grid > div{ min-width:52px; }
+            .countdown-num{ font-size:34px; }
+        }
+        @media (prefers-reduced-motion: reduce){
+            .countdown{ animation:none; opacity:1; }
+        }
+
     </style>
 </head>
 
@@ -209,6 +259,18 @@
         Ci rivedremo presto con nuovi progetti, nuove mostre e nuove storie.
     </p>
 
+    <!-- Conto alla rovescia: compare da solo se in js/site-status.js è impostata DATA_APERTURA -->
+    <div class="countdown" hidden>
+        <span class="countdown-label">Il sito riapre tra</span>
+        <div class="countdown-grid" aria-hidden="true">
+            <div><span class="countdown-num" data-unita="giorni">00</span><span class="countdown-unit">giorni</span></div>
+            <div><span class="countdown-num" data-unita="ore">00</span><span class="countdown-unit">ore</span></div>
+            <div><span class="countdown-num" data-unita="minuti">00</span><span class="countdown-unit">minuti</span></div>
+            <div><span class="countdown-num" data-unita="secondi">00</span><span class="countdown-unit">secondi</span></div>
+        </div>
+        <span class="countdown-date"></span>
+    </div>
+
     <div class="social">
         <a href="https://www.instagram.com/welcomehomefestival/" target="_blank" rel="noopener">
             Seguici su Instagram
@@ -217,5 +279,36 @@
 
 </div>
 
+<script>
+/* Conto alla rovescia verso DATA_APERTURA (js/site-status.js).
+   Allo scadere porta alla home: da quel momento il sito è disponibile. */
+(function () {
+    var cfg = window.WH_STATO_SITO, box = document.querySelector('.countdown');
+    if (!cfg || !cfg.apertura || !box) return;
+    var nums = {};
+    box.querySelectorAll('[data-unita]').forEach(function (el) { nums[el.getAttribute('data-unita')] = el; });
+    var data = new Date(cfg.apertura);
+    box.querySelector('.countdown-date').textContent = data.toLocaleString('it-IT', {
+        day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit'
+    });
+    box.setAttribute('aria-label', 'Il sito riapre il ' + box.querySelector('.countdown-date').textContent);
+    box.hidden = false;
+    function due(n) { return n < 10 ? '0' + n : String(n); }
+    function aggiorna() {
+        var resto = Math.max(0, Math.floor((cfg.apertura - Date.now()) / 1000));
+        if (resto === 0) {
+            clearInterval(timer);
+            if (!/[?&]preview\b/.test(window.location.search)) window.location.replace('/');
+            return;
+        }
+        nums.giorni.textContent = due(Math.floor(resto / 86400));
+        nums.ore.textContent = due(Math.floor(resto % 86400 / 3600));
+        nums.minuti.textContent = due(Math.floor(resto % 3600 / 60));
+        nums.secondi.textContent = due(resto % 60);
+    }
+    var timer = setInterval(aggiorna, 1000);
+    aggiorna();
+})();
+</script>
 </body>
 </html>

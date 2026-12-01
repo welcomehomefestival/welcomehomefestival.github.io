@@ -10,6 +10,14 @@
    "disponibile" → sito normale; chi apre eventsEnd.html viene rimandato alla home
    (qualsiasi altro valore viene trattato come "disponibile")
 
+   APERTURA AUTOMATICA (facoltativa)
+   Con STATO_SITO = "chiuso" puoi indicare in DATA_APERTURA quando il sito
+   deve riaprirsi da solo, es. "2027-05-20T18:00:00+02:00"
+   (formato AAAA-MM-GGTHH:MM:SS seguito dal fuso: +02:00 = ora legale italiana,
+   +01:00 = ora solare). Fino a quella data eventsEnd.html mostra il conto alla
+   rovescia; da quel momento il sito è disponibile senza toccare nulla.
+   Lascia "" per non usare il conto alla rovescia.
+
    Anteprima senza cambiare l'interruttore: aggiungi ?preview all'indirizzo
    (es. /index.html?preview oppure /eventsEnd.html?preview).
 
@@ -20,8 +28,21 @@
     'use strict';
 
     var STATO_SITO = "disponibile";   // "disponibile" | "chiuso"
+    var DATA_APERTURA = "";           // es. "2027-05-20T18:00:00+02:00" oppure ""
 
-    var SITO_CHIUSO = String(STATO_SITO).trim().toLowerCase() === "chiuso";
+    var apertura = DATA_APERTURA ? new Date(DATA_APERTURA) : null;
+    if (apertura && isNaN(apertura.getTime())) {
+        console.error('[stato sito] DATA_APERTURA non valida: usa il formato "2027-05-20T18:00:00+02:00"');
+        apertura = null;
+    }
+    var aperturaRaggiunta = !!apertura && Date.now() >= apertura.getTime();
+    var SITO_CHIUSO = String(STATO_SITO).trim().toLowerCase() === "chiuso" && !aperturaRaggiunta;
+
+    // configurazione letta da eventsEnd.html per il conto alla rovescia
+    window.WH_STATO_SITO = {
+        chiuso: SITO_CHIUSO,
+        apertura: SITO_CHIUSO && apertura ? apertura.getTime() : null
+    };
 
     // Percorsi assoluti dalla radice: il sito è servito da GitHub Pages su
     // welcomehomefestival.github.io (root). Funzionano anche dalla 404.html,

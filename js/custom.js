@@ -104,16 +104,24 @@
     /*----------------------------------------------------
       4. Navbar scrolling background
     ----------------------------------------------------*/
-    wind.on("scroll", function () {
-        var bodyScroll = wind.scrollTop(),
-            navbar = $(".navbar"),
-            logo = $(".navbar .logo> img");
-        if (bodyScroll > 100) {
-            navbar.addClass("nav-scroll");
-        } else {
-            navbar.removeClass("nav-scroll");
+    // aggiornata al massimo una volta per frame e solo quando lo stato cambia davvero;
+    // la navbar arriva via .load(), quindi si riallinea anche a ogni ajaxComplete
+    var navTicking = false;
+    function updateNavbar() {
+        navTicking = false;
+        var navbar = $(".navbar"),
+            scrolled = wind.scrollTop() > 100;
+        if (navbar.length && navbar.hasClass("nav-scroll") !== scrolled) {
+            navbar.toggleClass("nav-scroll", scrolled);
         }
-    });
+    }
+    window.addEventListener("scroll", function () {
+        if (!navTicking) {
+            navTicking = true;
+            window.requestAnimationFrame(updateNavbar);
+        }
+    }, { passive: true });
+    $(document).ajaxComplete(updateNavbar);
     
     /*----------------------------------------------------
       5. Close navbar-collapse when a  clicked 

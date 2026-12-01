@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Caravaggio 2020 – Mino Pasqualone | Welcome Home Festival</title>
+    <meta name="description" content="Caravaggio 2020, serie fotografica di Mino Pasqualone – Welcome Home Festival, festival di fotografia contemporanea a Campobasso.">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+    <link rel="apple-touch-icon" href="images/favicon-180.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <!-- interruttore "sito chiuso": vedi js/site-status.js -->
+    <script src="/js/site-status.js"></script>
+    <link rel="stylesheet" href="css/plugins.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader-bg"></div>
+    <div id="preloader">
+        <div id="preloader-status">
+            <div class="preloader-position loader"> <span></span> </div>
+        </div>
+    </div>
+    <!-- Progress scroll totop -->
+    <div class="progress-wrap cursor-pointer">
+        <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
+            <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
+        </svg>
+    </div>
+    <!-- Cursor -->
+    <div class="cursor js-cursor"></div>
+    <!-- Social Icons -->
+    <div class="social-ico-block">
+        <a href="https://www.instagram.com/welcomehomefestival/" aria-label="Instagram" target="_blank" rel="noopener" class="social-ico"><svg class="icon-svg icon-instagram" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="1em" height="1em"><path fill="currentColor" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+    </div>    <!-- Navbar -->
+    <div id="navbar-container"></div>
+    <!-- Gallery -->
+    <section class="section-padding gallery-page">
+        <div class="container">
+            <div class="row justify-content-center mb-60">
+                <div class="col-md-12 text-center">
+                    <h6 class="wow" data-splitting>Mino Pasqualone</h6>
+                    <h1 class="wow" data-splitting>Caravaggio 2020</h1>
+                </div>
+            </div>
+            <!--
+              FOTO DELLA GALLERY – come aggiungerne una
+              1. Converti la foto in due versioni (grande + miniatura):
+                 cwebp -q 80 -m 6 -metadata none -resize 2000 0 foto.jpg -o images/gallery/NOME.webp   (verticale: -resize 0 2000)
+                 cwebp -q 72 -m 6 -metadata none -resize 900 0 foto.jpg -o images/gallery/thumbs/NOME.webp (verticale: -resize 0 1100)
+              2. Copia una <figure class="masonry-item"> e aggiorna: data-full, data-title, data-text,
+                 aria-label, src della miniatura, width/height reali della miniatura, alt, didascalia.
+                 data-index non serve aggiornarlo: lo ricalcola js/gallery.js.
+              3. Il testo della modale va in data-text (testo semplice, senza HTML).
+            -->
+            <div class="masonry-gallery">
+                <figure class="masonry-item wow fadeInUp">
+                    <button type="button" class="masonry-trigger" data-index="0" data-full="images/gallery/san-matteo-definitiva.webp" data-title="San Matteo" data-text="Testo in arrivo." aria-label="Apri: San Matteo">
+                        <img src="images/gallery/thumbs/san-matteo-definitiva.webp" width="1096" height="1100" alt="Mino Pasqualone, San Matteo" loading="eager" fetchpriority="high" decoding="async">
+                        <span class="masonry-caption">San Matteo</span>
+                    </button>
+                </figure>
+                <figure class="masonry-item wow fadeInUp">
+                    <button type="button" class="masonry-trigger" data-index="1" data-full="images/gallery/nativita.webp" data-title="Natività" data-text="Testo in arrivo." aria-label="Apri: Natività">
+                        <img src="images/gallery/thumbs/nativita.webp" width="746" height="1100" alt="Mino Pasqualone, Natività" loading="eager" fetchpriority="high" decoding="async">
+                        <span class="masonry-caption">Natività</span>
+                    </button>
+                </figure>
+                <figure class="masonry-item wow fadeInUp">
+                    <button type="button" class="masonry-trigger" data-index="2" data-full="images/gallery/david-3-nuopvo.webp" data-title="David" data-text="Testo in arrivo." aria-label="Apri: David">
+                        <img src="images/gallery/thumbs/david-3-nuopvo.webp" width="880" height="1100" alt="Mino Pasqualone, David" loading="eager" fetchpriority="high" decoding="async">
+                        <span class="masonry-caption">David</span>
+                    </button>
+                </figure>
+                <figure class="masonry-item wow fadeInUp">
+                    <button type="button" class="masonry-trigger" data-index="3" data-full="images/gallery/mino-606397201.webp" data-title="Senza titolo I" data-text="Testo in arrivo." aria-label="Apri: Senza titolo I">
+                        <img src="images/gallery/thumbs/mino-606397201.webp" width="800" height="1100" alt="Mino Pasqualone, Senza titolo I" loading="eager" decoding="async">
+                        <span class="masonry-caption">Senza titolo I</span>
+                    </button>
+                </figure>
+                <figure class="masonry-item wow fadeInUp">
+                    <button type="button" class="masonry-trigger" data-index="4" data-full="images/gallery/lazzaro-finale.webp" data-title="Lazzaro" data-text="Testo in arrivo." aria-label="Apri: Lazzaro">
+                        <img src="images/gallery/thumbs/lazzaro-finale.webp" width="804" height="1100" alt="Mino Pasqualone, Lazzaro" loading="eager" decoding="async">
+                        <span class="masonry-caption">Lazzaro</span>
+                    </button>
+                </figure>
+                <figure class="masonry-item wow fadeInUp">
+                    <button type="button" class="masonry-trigger" data-index="5" data-full="images/gallery/cattura-finale.webp" data-title="La cattura" data-text="Testo in arrivo." aria-label="Apri: La cattura">
+                        <img src="images/gallery/thumbs/cattura-finale.webp" width="900" height="651" alt="Mino Pasqualone, La cattura" loading="eager" decoding="async">
+                        <span class="masonry-caption">La cattura</span>
+                    </button>
+                </figure>
+                <figure class="masonry-item wow fadeInUp">
+                    <button type="button" class="masonry-trigger" data-index="6" data-full="images/gallery/mino-606489824.webp" data-title="Senza titolo II" data-text="Testo in arrivo." aria-label="Apri: Senza titolo II">
+                        <img src="images/gallery/thumbs/mino-606489824.webp" width="734" height="1100" alt="Mino Pasqualone, Senza titolo II" loading="lazy" decoding="async">
+                        <span class="masonry-caption">Senza titolo II</span>
+                    </button>
+                </figure>
+                <figure class="masonry-item wow fadeInUp">
+                    <button type="button" class="masonry-trigger" data-index="7" data-full="images/gallery/battista.webp" data-title="Battista" data-text="Testo in arrivo." aria-label="Apri: Battista">
+                        <img src="images/gallery/thumbs/battista.webp" width="847" height="1100" alt="Mino Pasqualone, Battista" loading="lazy" decoding="async">
+                        <span class="masonry-caption">Battista</span>
+                    </button>
+                </figure>
+                <figure class="masonry-item wow fadeInUp">
+                    <button type="button" class="masonry-trigger" data-index="8" data-full="images/gallery/bacchino.webp" data-title="Bacchino" data-text="Testo in arrivo." aria-label="Apri: Bacchino">
+                        <img src="images/gallery/thumbs/bacchino.webp" width="810" height="1100" alt="Mino Pasqualone, Bacchino" loading="lazy" decoding="async">
+                        <span class="masonry-caption">Bacchino</span>
+                    </button>
+                </figure>
+                <figure class="masonry-item wow fadeInUp">
+                    <button type="button" class="masonry-trigger" data-index="9" data-full="images/gallery/mino-606677486.webp" data-title="Senza titolo III" data-text="Testo in arrivo." aria-label="Apri: Senza titolo III">
+                        <img src="images/gallery/thumbs/mino-606677486.webp" width="728" height="1100" alt="Mino Pasqualone, Senza titolo III" loading="lazy" decoding="async">
+                        <span class="masonry-caption">Senza titolo III</span>
+                    </button>
+                </figure>
+                <figure class="masonry-item wow fadeInUp">
+                    <button type="button" class="masonry-trigger" data-index="10" data-full="images/gallery/orsola-definitiva.webp" data-title="Orsola" data-text="Testo in arrivo." aria-label="Apri: Orsola">
+                        <img src="images/gallery/thumbs/orsola-definitiva.webp" width="900" height="748" alt="Mino Pasqualone, Orsola" loading="lazy" decoding="async">
+                        <span class="masonry-caption">Orsola</span>
+                    </button>
+                </figure>
+                <figure class="masonry-item wow fadeInUp">
+                    <button type="button" class="masonry-trigger" data-index="11" data-full="images/gallery/davidegoliadefinitiv.webp" data-title="Davide e Golia I" data-text="Testo in arrivo." aria-label="Apri: Davide e Golia I">
+                        <img src="images/gallery/thumbs/davidegoliadefinitiv.webp" width="880" height="1100" alt="Mino Pasqualone, Davide e Golia I" loading="lazy" decoding="async">
+                        <span class="masonry-caption">Davide e Golia I</span>
+                    </button>
+                </figure>
+                <figure class="masonry-item wow fadeInUp">
+                    <button type="button" class="masonry-trigger" data-index="12" data-full="images/gallery/mino-606922587.webp" data-title="Senza titolo IV" data-text="Testo in arrivo." aria-label="Apri: Senza titolo IV">
+                        <img src="images/gallery/thumbs/mino-606922587.webp" width="900" height="764" alt="Mino Pasqualone, Senza titolo IV" loading="lazy" decoding="async">
+                        <span class="masonry-caption">Senza titolo IV</span>
+                    </button>
+                </figure>
+                <figure class="masonry-item wow fadeInUp">
+                    <button type="button" class="masonry-trigger" data-index="13" data-full="images/gallery/davidegolia-definitivo2.webp" data-title="Davide e Golia II" data-text="Testo in arrivo." aria-label="Apri: Davide e Golia II">
+                        <img src="images/gallery/thumbs/davidegolia-definitivo2.webp" width="900" height="721" alt="Mino Pasqualone, Davide e Golia II" loading="lazy" decoding="async">
+                        <span class="masonry-caption">Davide e Golia II</span>
+                    </button>
+                </figure>
+                <figure class="masonry-item wow fadeInUp">
+                    <button type="button" class="masonry-trigger" data-index="14" data-full="images/gallery/amor-vincit-omnia.webp" data-title="Amor vincit omnia" data-text="Testo in arrivo." aria-label="Apri: Amor vincit omnia">
+                        <img src="images/gallery/thumbs/amor-vincit-omnia.webp" width="795" height="1100" alt="Mino Pasqualone, Amor vincit omnia" loading="lazy" decoding="async">
+                        <span class="masonry-caption">Amor vincit omnia</span>
+                    </button>
+                </figure>
+                <figure class="masonry-item wow fadeInUp">
+                    <button type="button" class="masonry-trigger" data-index="15" data-full="images/gallery/mino-607009526.webp" data-title="Senza titolo V" data-text="Testo in arrivo." aria-label="Apri: Senza titolo V">
+                        <img src="images/gallery/thumbs/mino-607009526.webp" width="812" height="1100" alt="Mino Pasqualone, Senza titolo V" loading="lazy" decoding="async">
+                        <span class="masonry-caption">Senza titolo V</span>
+                    </button>
+                </figure>
+                <figure class="masonry-item wow fadeInUp">
+                    <button type="button" class="masonry-trigger" data-index="16" data-full="images/gallery/mino-607208566.webp" data-title="Senza titolo VI" data-text="Testo in arrivo." aria-label="Apri: Senza titolo VI">
+                        <img src="images/gallery/thumbs/mino-607208566.webp" width="900" height="660" alt="Mino Pasqualone, Senza titolo VI" loading="lazy" decoding="async">
+                        <span class="masonry-caption">Senza titolo VI</span>
+                    </button>
+                </figure>
+                <figure class="masonry-item wow fadeInUp">
+                    <button type="button" class="masonry-trigger" data-index="17" data-full="images/gallery/mino-608216611.webp" data-title="Senza titolo VII" data-text="Testo in arrivo." aria-label="Apri: Senza titolo VII">
+                        <img src="images/gallery/thumbs/mino-608216611.webp" width="753" height="1100" alt="Mino Pasqualone, Senza titolo VII" loading="lazy" decoding="async">
+                        <span class="masonry-caption">Senza titolo VII</span>
+                    </button>
+                </figure>
+                <figure class="masonry-item wow fadeInUp">
+                    <button type="button" class="masonry-trigger" data-index="18" data-full="images/gallery/mino-608594028.webp" data-title="Senza titolo VIII" data-text="Testo in arrivo." aria-label="Apri: Senza titolo VIII">
+                        <img src="images/gallery/thumbs/mino-608594028.webp" width="900" height="794" alt="Mino Pasqualone, Senza titolo VIII" loading="lazy" decoding="async">
+                        <span class="masonry-caption">Senza titolo VIII</span>
+                    </button>
+                </figure>
+                <figure class="masonry-item wow fadeInUp">
+                    <button type="button" class="masonry-trigger" data-index="19" data-full="images/gallery/mino-609198155.webp" data-title="Senza titolo IX" data-text="Testo in arrivo." aria-label="Apri: Senza titolo IX">
+                        <img src="images/gallery/thumbs/mino-609198155.webp" width="922" height="1100" alt="Mino Pasqualone, Senza titolo IX" loading="lazy" decoding="async">
+                        <span class="masonry-caption">Senza titolo IX</span>
+                    </button>
+                </figure>
+                <figure class="masonry-item wow fadeInUp">
+                    <button type="button" class="masonry-trigger" data-index="20" data-full="images/gallery/mino-609242211.webp" data-title="Senza titolo X" data-text="Testo in arrivo." aria-label="Apri: Senza titolo X">
+                        <img src="images/gallery/thumbs/mino-609242211.webp" width="914" height="1100" alt="Mino Pasqualone, Senza titolo X" loading="lazy" decoding="async">
+                        <span class="masonry-caption">Senza titolo X</span>
+                    </button>
+                </figure>
+                <figure class="masonry-item wow fadeInUp">
+                    <button type="button" class="masonry-trigger" data-index="21" data-full="images/gallery/mino-609511048.webp" data-title="Senza titolo XI" data-text="Testo in arrivo." aria-label="Apri: Senza titolo XI">
+                        <img src="images/gallery/thumbs/mino-609511048.webp" width="900" height="743" alt="Mino Pasqualone, Senza titolo XI" loading="lazy" decoding="async">
+                        <span class="masonry-caption">Senza titolo XI</span>
+                    </button>
+                </figure>
+                <figure class="masonry-item wow fadeInUp">
+                    <button type="button" class="masonry-trigger" data-index="22" data-full="images/gallery/mino-609603775.webp" data-title="Senza titolo XII" data-text="Testo in arrivo." aria-label="Apri: Senza titolo XII">
+                        <img src="images/gallery/thumbs/mino-609603775.webp" width="900" height="760" alt="Mino Pasqualone, Senza titolo XII" loading="lazy" decoding="async">
+                        <span class="masonry-caption">Senza titolo XII</span>
+                    </button>
+                </figure>
+                <figure class="masonry-item wow fadeInUp">
+                    <button type="button" class="masonry-trigger" data-index="23" data-full="images/gallery/mino-609865908.webp" data-title="Senza titolo XIII" data-text="Testo in arrivo." aria-label="Apri: Senza titolo XIII">
+                        <img src="images/gallery/thumbs/mino-609865908.webp" width="900" height="721" alt="Mino Pasqualone, Senza titolo XIII" loading="lazy" decoding="async">
+                        <span class="masonry-caption">Senza titolo XIII</span>
+                    </button>
+                </figure>
+                <figure class="masonry-item wow fadeInUp">
+                    <button type="button" class="masonry-trigger" data-index="24" data-full="images/gallery/mino-6c20339a.webp" data-title="Senza titolo XIV" data-text="Testo in arrivo." aria-label="Apri: Senza titolo XIV">
+                        <img src="images/gallery/thumbs/mino-6c20339a.webp" width="726" height="1100" alt="Mino Pasqualone, Senza titolo XIV" loading="lazy" decoding="async">
+                        <span class="masonry-caption">Senza titolo XIV</span>
+                    </button>
+                </figure>
+            </div>
+        </div>
+    </section>
+    <!-- Modale dettaglio -->
+    <div class="modal fade gallery-modal" id="galleryModal" tabindex="-1" aria-labelledby="galleryModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content">
+                <button type="button" class="gallery-modal-close" data-bs-dismiss="modal" aria-label="Chiudi">&times;</button>
+                <div class="gallery-modal-grid">
+                    <div class="gallery-modal-media">
+                        <img id="galleryModalImg" src="data:," alt="">
+                        <span class="gallery-modal-hint">Clicca per ingrandire il dettaglio</span>
+                    </div>
+                    <div class="gallery-modal-body">
+                        <span class="gallery-modal-index"></span>
+                        <h3 id="galleryModalTitle"></h3>
+                        <p id="galleryModalText"></p>
+                        <div class="gallery-modal-nav">
+                            <button type="button" class="gallery-prev" aria-label="Foto precedente">&larr;</button>
+                            <button type="button" class="gallery-next" aria-label="Foto successiva">&rarr;</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Testiominals -->
+    <div id="testimonials-container"></div>
+    <!-- Footer -->
+    <div id="footer-container"></div>
+    <!-- jQuery -->
+    <script src="js/plugins/jquery-3.7.1.min.js"></script>
+    <script src="js/plugins/jquery-migrate-3.5.0.min.js"></script>
+    <script src="js/plugins/popper.min.js"></script>
+    <script src="js/plugins/bootstrap.min.js"></script>
+    <script src="js/plugins/jquery.easing.1.3.js"></script>
+    <script src="js/plugins/scrollIt.min.js"></script>
+    <script src="js/plugins/wow.js"></script>
+    <script src="js/custom.js"></script>
+    <script src="js/gallery.js" defer></script>
+    <script>
+        $(document).ready(function () {
+            $("#navbar-container").load("navbar.html");
+            $("#footer-container").load("footer.html");
+            $("#testimonials-container").load("testimonials.html", function () {
+                $("[data-background]").each(function () {
+                    $(this).css(
+                        "background-image",
+                        "url(" + $(this).attr("data-background") + ")"
+                    );
+                });
+            });
+        });
+    </script>
+</body>
+</html>

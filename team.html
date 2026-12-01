@@ -9,15 +9,15 @@
     <meta name="description" content="Gloom is a modern and elegant photography portfolio theme designed for creatives, photographers, and visual artists.">
     <meta name="keywords" content="photography, portfolio, gallery, fullscreen, creative, responsive, gloom">
     <meta name="author" content="DuruThemes">
-    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+    <link rel="apple-touch-icon" href="images/favicon-180.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/plugins.css">
+    <!-- interruttore "sito chiuso": vedi js/site-status.js -->
+    <script src="/js/site-status.js"></script>
+    <link rel="stylesheet" href="css/plugins.min.css">
     <link rel="stylesheet" href="css/style.css">
-<!--    <script>-->
-<!--        window.location.replace("eventsEnd.html");-->
-<!--    </script>-->
 </head>
 
 <body>
@@ -38,7 +38,7 @@
     <div class="cursor js-cursor"></div>
     <!-- Social Icons -->
     <div class="social-ico-block">
-        <a href="https://www.instagram.com/welcomehomefestival/" target="_blank" class="social-ico"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.instagram.com/welcomehomefestival/" aria-label="Instagram" target="_blank" rel="noopener" class="social-ico"><svg class="icon-svg icon-instagram" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="1em" height="1em"><path fill="currentColor" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
     </div>    <!-- Navbar -->
     <div id="navbar-container"></div>
     <!-- Team -->
@@ -50,10 +50,10 @@
                     <h1 class="wow" data-splitting>The Team</h1>
                 </div>
             </div>
-            <div class="row">
-                <div class="col-lg-4 col-md-12 mb-45">
-                    <div class="item">
-                        <div class="img"><a href="https://www.instagram.com/paoloemiliogreco/"><img src="images/team/1.webp" alt="" loading="lazy"></a></div>
+            <div class="row justify-content-center team-grid">
+                <div class="col-lg-3 col-md-6 mb-30">
+                    <div class="item wow fadeInUp" data-wow-delay="0s">
+                        <div class="img"><a href="https://www.instagram.com/paoloemiliogreco/"><img src="images/team/1.webp" width="700" height="875" alt="Paolo Emilio Greco"></a></div>
                         <div class="bg"></div>
                         <div class="con">
                                 <div class="title"><span>Paolo Emilio Greco</span></div>
@@ -61,29 +61,9 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-4 col-md-12 mb-45">
-                    <div class="item">
-                        <div class="img"><a href="https://www.instagram.com/sway.mov/"><img src="images/team/2.webp" alt="" loading="lazy"></a></div>
-                        <div class="bg"></div>
-                        <div class="con">
-                                <div class="title"><span>Manuel Capparelli</span></div>
-                                <div class="subtitle"><span>Videomaker</span></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-12 mb-45">
-                    <div class="item">
-                        <div class="img"><a href="https://www.instagram.com/emiliano.zhanco/"><img src="images/team/3.webp" alt="" loading="lazy"></a></div>
-                        <div class="bg"></div>
-                        <div class="con">
-                                <div class="title"><span>Emiliano Zhanco</span></div>
-                                <div class="subtitle"><span>Visual Designer</span></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-12 mb-45">
-                    <div class="item">
-                        <div class="img"><a href="https://www.linkedin.com/in/aldo-masciantonio-179751174/"><img src="images/team/4.webp" alt="" loading="lazy"></a></div>
+                <div class="col-lg-3 col-md-6 mb-30">
+                    <div class="item wow fadeInUp" data-wow-delay="0.15s">
+                        <div class="img"><a href="https://www.linkedin.com/in/aldo-masciantonio-179751174/"><img src="images/team/4.webp" width="700" height="875" alt="Aldo Masciantonio"></a></div>
                         <div class="bg"></div>
                         <div class="con">
                                 <div class="title"><span>Aldo Masciantonio</span></div>
@@ -91,19 +71,9 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-4 col-md-12 mb-45">
-                    <div class="item">
-                        <div class="img"><a href="https://www.instagram.com/manessssss/"><img src="images/team/5.webp" alt="" loading="lazy"></a></div>
-                        <div class="bg"></div>
-                        <div class="con">
-                                <div class="title"><span>Lorenzo Manes</span></div>
-                                <div class="subtitle"><span>Communication & Social Media</span></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-12 mb-45">
-                    <div class="item">
-                        <div class="img"><a href="https://www.instagram.com/minopasqualone/"><img src="images/team/6.webp" alt="" loading="lazy"></a></div>
+                <div class="col-lg-3 col-md-6 mb-30">
+                    <div class="item wow fadeInUp" data-wow-delay="0.3s">
+                        <div class="img"><a href="https://www.instagram.com/minopasqualone/"><img src="images/team/6.webp" width="700" height="875" alt="Mino Pasqualone"></a></div>
                         <div class="bg"></div>
                         <div class="con">
                                 <div class="title"><span>Mino Pasqualone</span></div>
@@ -111,43 +81,13 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-4 col-md-12 mb-45">
-                    <div class="item">
-                        <div class="img"><a href="https://www.instagram.com/essere_meraviglia/"><img src="images/team/7.webp" alt="" loading="lazy"></a></div>
-                        <div class="bg"></div>
-                        <div class="con">
-                                <div class="title"><span>Rosanna Fanzo</span></div>
-                                <div class="subtitle"><span>Curator</span></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-12 mb-45">
-                    <div class="item">
-                        <div class="img"><a href="https://www.instagram.com/valeriadelcioppo/"><img src="images/team/8.webp" alt="" loading="lazy"></a></div>
+                <div class="col-lg-3 col-md-6 mb-30">
+                    <div class="item wow fadeInUp" data-wow-delay="0.45s">
+                        <div class="img"><a href="https://www.instagram.com/valeriadelcioppo/"><img src="images/team/8.webp" width="700" height="875" alt="Valeria Del Cioppo"></a></div>
                         <div class="bg"></div>
                         <div class="con">
                                 <div class="title"><span>Valeria Del Cioppo</span></div>
                                 <div class="subtitle"><span>Communication & Social Media</span></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-12 mb-45">
-                    <div class="item">
-                        <div class="img"><a href="https://inflazionecaotica.it"><img src="images/team/10.jpeg" alt="" loading="lazy"></a></div>
-                        <div class="bg"></div>
-                        <div class="con">
-                            <div class="title"><span>Daniele Leo</span></div>
-                            <div class="subtitle"><span>Coordinamento volontari</span></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-12 mb-45">
-                    <div class="item">
-                        <div class="img"><a href="https://inflazionecaotica.it"><img src="images/team/9.jpeg" alt="" loading="lazy"></a></div>
-                        <div class="bg"></div>
-                        <div class="con">
-                            <div class="title"><span>Rebecca Viglione</span></div>
-                            <div class="subtitle"><span>Coordinamento volontari</span></div>
                         </div>
                     </div>
                 </div>
@@ -161,13 +101,8 @@
     <!-- jQuery -->
     <script src="js/plugins/jquery-3.7.1.min.js"></script>
     <script src="js/plugins/jquery-migrate-3.5.0.min.js"></script>
-    <script src="js/plugins/imagesloaded.pkgd.min.js"></script>
-    <script src="js/plugins/jquery.isotope.v3.0.2.js"></script>
     <script src="js/plugins/popper.min.js"></script>
     <script src="js/plugins/bootstrap.min.js"></script>
-    <script src="js/plugins/owl.carousel.min.js"></script>
-    <script src="js/plugins/jquery.magnific-popup.min.js"></script>
-    <script src="js/plugins/YouTubePopUp.js"></script>
     <script src="js/plugins/jquery.easing.1.3.js"></script>
     <script src="js/plugins/scrollIt.min.js"></script>
     <script src="js/plugins/wow.js"></script>

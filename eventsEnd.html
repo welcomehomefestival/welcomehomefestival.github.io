@@ -3,10 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- interruttore "sito chiuso": vedi js/site-status.js -->
+    <script src="/js/site-status.js"></script>
 
     <title>Welcome Home Festival</title>
 
-    <link rel="icon" href="images/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+    <link rel="apple-touch-icon" href="images/favicon-180.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,15 +46,6 @@
         }
 
         /* Background image */
-        body::before{
-            content:"";
-            position:fixed;
-            inset:0;
-            background:url("images/home-slider/1.webp") center center/cover no-repeat;
-            filter:grayscale(100%);
-            opacity:.15;
-            z-index:0;
-        }
 
         /* Dark overlay */
         body::after{
@@ -196,7 +190,7 @@
 <div class="container">
 
     <img
-            src="images/welcomehome_logo.png"
+            src="images/welcomehome_logo.webp" width="600" height="131"
             alt="Welcome Home Festival"
             class="logo">
 
@@ -216,7 +210,7 @@
     </p>
 
     <div class="social">
-        <a href="https://www.instagram.com/welcomehomefestival/" target="_blank">
+        <a href="https://www.instagram.com/welcomehomefestival/" target="_blank" rel="noopener">
             Seguici su Instagram
         </a>
     </div>

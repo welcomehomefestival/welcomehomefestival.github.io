@@ -363,14 +363,15 @@ input[type="checkbox"] {
     padding-left: 25px;
 }
 .ullist ul li:before {
-    content: "\e64c";
-    font-family: "Themify";
+    content: "";
     position: absolute;
     left: 0;
-    top: -1px;
-    color: #fff;
-    font-weight: 400;
-    font-size: 13px;
+    top: 3px;
+    width: 13px;
+    height: 13px;
+    background: #fff;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .br-10px {
     border-radius: 10px;
@@ -612,10 +613,9 @@ input[type="checkbox"] {
     border-color: transparent;
 }
 .cursor.drag:before {
-    content: "\e658";
-    font-family: "Themify";
-    font-size: 21px;
-    color: #1b1b1b;
+    content: "";
+    /* frecce orizzontali (ex Themify e658) disegnate in SVG, colore #1b1b1b */
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b1b1b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4'/%3E%3C/svg%3E") center / 21px 21px no-repeat;
 }
 .line {
     fill: none;
@@ -2330,17 +2330,12 @@ input[type="checkbox"] {
     border-radius: 10px;
 }
 .process .process-area .process-item:not(:last-child)::after {
-    content: "\e628";
-    font-size: 12px;
-    line-height: 1;
-    color: #fff;
-    font-family: "themify" !important;
-    font-weight: normal;
+    content: "";
     position: absolute;
     width: 70px;
     height: 70px;
     border-radius: 50%;
-    background-color: #222222;
+    background: #222222 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 4l8 8-8 8'/%3E%3C/svg%3E") center / 12px 12px no-repeat;
     border: 12px solid #1b1b1b;
     top: 50%;
     right: -41px;
@@ -3302,8 +3297,13 @@ only screen and (min-width: 576px) and (max-width: 767px),
     font-weight: normal;
     color: #777;
     line-height: 30px;
-    content: "\e61a";
-    font-family: "Themify";
+    content: "";
+    width: 14px;
+    height: 14px;
+    top: 38px;
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M12 3v18M3 12h18'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M12 3v18M3 12h18'/%3E%3C/svg%3E") center / contain no-repeat;
     transition: all 500ms ease;
 }
 .accordion-box .block .acc-btn.active {
@@ -3311,8 +3311,8 @@ only screen and (min-width: 576px) and (max-width: 767px),
     color: #fff;
 }
 .accordion-box .block .acc-btn.active:before {
-    color: "Themify";
-    content: "\e622";
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M3 12h18'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M3 12h18'/%3E%3C/svg%3E");
 }
 .accordion-box .block .acc-content {
     position: relative;
@@ -4008,16 +4008,15 @@ only screen and (min-width: 576px) and (max-width: 767px),
 }
 .progress-wrap::after {
     position: absolute;
-    font-family: 'themify';
-    content: '\e627';
-    text-align: center;
-    font-size: 15px;
-    font-weight: normal;
+    content: '';
+    /* chevron su (ex Themify e627) in mask SVG, colore da background-color */
+    background-color: #fff;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 16l8-8 8 8'/%3E%3C/svg%3E") center / 17px 17px no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 16l8-8 8 8'/%3E%3C/svg%3E") center / 17px 17px no-repeat;
     left: 0;
     top: 0;
     height: 55px;
     width: 55px;
-    line-height: 55px;
     cursor: pointer;
     display: block;
     z-index: 1;
@@ -4038,7 +4037,7 @@ only screen and (min-width: 576px) and (max-width: 767px),
     transition: all 400ms linear;
 }
 .progress-wrap::after {
-    color: #fff;
+    background-color: #fff;
 }
 .progress-wrap svg.progress-circle path {
     stroke: rgba(255, 255, 255, 0.1);
@@ -4434,4 +4433,568 @@ only screen and (min-width: 576px) and (max-width: 767px),
     margin:0 auto;
     opacity:.8;
     line-height:1.8;
+}
+/* ======= Artists page (portfolio.html) =======
+   Artista in evidenza (2 colonne) + griglia di card generiche riutilizzabili.
+   .artist-card.is-placeholder = segnaposto "in arrivo" (senza link). */
+.artists-page .artist-featured {
+    align-items: center;
+    margin-bottom: 90px;
+}
+.artist-featured-img {
+    display: block;
+    float: none; /* annulla il float:left di .reveal-effect */
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    aspect-ratio: 2 / 3;
+}
+.artist-featured-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .8s ease, filter .6s ease;
+}
+.artist-featured-img:hover img {
+    transform: scale(1.04);
+}
+.artist-featured-text {
+    padding-left: 30px;
+}
+.artist-featured-text h6 {
+    margin-bottom: 15px;
+}
+.artist-featured-text h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(42px, 6vw, 84px);
+    line-height: 1.02;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 20px;
+}
+.artist-featured-role {
+    font-size: 15px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.55);
+    margin-bottom: 25px;
+}
+.artist-featured-text p {
+    max-width: 560px;
+    font-size: 18px;
+    line-height: 1.8;
+}
+.artists-page .artist-featured-text .btn-wrap {
+    margin-top: 30px;
+}
+
+/* Card generica */
+.artist-card {
+    display: block;
+    color: inherit;
+}
+.artist-card-media {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    aspect-ratio: 4 / 5;
+}
+.artist-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .8s ease, filter .6s ease;
+}
+a.artist-card:not(.is-placeholder):hover .artist-card-media img {
+    transform: scale(1.05);
+}
+.artist-card-body {
+    padding: 20px 5px 0;
+}
+.artist-card-body h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 24px;
+    color: #fff;
+    margin-bottom: 5px;
+}
+.artist-card-body p {
+    margin: 0;
+    font-size: 16px;
+    color: rgba(255,255,255,.5);
+}
+
+/* Segnaposto "in arrivo" */
+.artist-card.is-placeholder {
+    cursor: default;
+}
+.artist-card.is-placeholder .artist-card-media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #1f1f1f;
+}
+@media (prefers-reduced-motion: reduce) {
+    .artist-featured-img img,
+    .artist-card-media img { transition: none; }
+    .artist-featured-img:hover img,
+    a.artist-card:not(.is-placeholder):hover .artist-card-media img { transform: none; }
+}
+
+@media (max-width: 991px) {
+    .artists-page .artist-featured { margin-bottom: 60px; }
+    .artist-featured-img { max-width: 520px; margin: 0 auto; }
+    .artist-featured-text { padding: 40px 15px 0; }
+}
+@media (max-width: 575px) {
+    .artist-featured-text h2 { font-size: 44px; }
+}
+
+/* ======= Team grid (team.html) =======
+   4 card: una riga su desktop, 2x2 su tablet, una colonna su mobile.
+   Proporzione fissa 4:5 per altezze uniformi; su touch nome e ruolo sempre visibili. */
+.team-grid .item .img {
+    aspect-ratio: 4 / 5;
+}
+.team-grid .item .con {
+    top: auto;
+    bottom: 22px;
+    transform: translateX(-50%);
+    z-index: 1;
+}
+.team-grid .item .con .title {
+    font-size: 19px;
+}
+.team-grid .item .con .subtitle {
+    font-size: 15px;
+    opacity: .85;
+}
+@media (max-width: 767px) {
+    .team-grid .col-md-6 {
+        max-width: 420px;
+    }
+}
+/* dispositivi senza hover (smartphone/tablet): mostra subito nome e ruolo */
+@media (hover: none) {
+    .team-grid .item .bg {
+        opacity: 1;
+    }
+    .team-grid .item .con span {
+        transform: translateY(0%);
+    }
+    .team-grid .item .img img {
+        filter: grayscale(1) brightness(1);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .team-grid .item .img img,
+    .team-grid .item .con span {
+        transition: none;
+    }
+}
+
+/* ======= Home: carosello Artists (index.html) =======
+   Slide in evidenza (Mino) con badge; slide segnaposto minimal per futuri artisti.
+   L'altezza segue quella delle immagini (.portfolio-slider .item img = 400px). */
+.portfolio-slider .slide-badge {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    z-index: 2;
+    padding: 5px 12px;
+    border: 1px solid rgba(255,255,255,.6);
+    border-radius: 20px;
+    color: #fff;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+.portfolio-slider .slide-placeholder {
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #1f1f1f;
+    cursor: default;
+}
+/* etichetta condivisa: carosello home e card segnaposto della pagina Artists */
+.slide-placeholder-label {
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.35);
+}
+
+/* ======= Gallery masonry + modale (gallery.html) =======
+   Masonry a colonne CSS; modale Bootstrap con zoom sul dettaglio (--zx/--zy impostate da JS). */
+.masonry-gallery {
+    column-count: 1;
+    column-gap: 30px;
+}
+@media (min-width: 576px) { .masonry-gallery { column-count: 2; } }
+@media (min-width: 992px) { .masonry-gallery { column-count: 3; } }
+.masonry-item {
+    margin: 0 0 30px;
+    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+}
+.masonry-trigger {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    position: relative;
+    font: inherit;          /* niente Syne/17px dei button del template */
+    transition: none;       /* niente transizione di background del template */
+}
+/* annulla lo sfondo grigio che il template applica a tutti i button in hover */
+.masonry-trigger:hover,
+.masonry-trigger:focus,
+.masonry-trigger:active {
+    background: transparent;
+    color: inherit;
+}
+.masonry-trigger:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+.masonry-trigger img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    filter: grayscale(1);
+    transition: transform .8s ease, filter .6s ease;
+}
+.masonry-trigger:hover img,
+.masonry-trigger:focus-visible img {
+    filter: none;
+}
+/* titolo minimal sotto la foto, sempre visibile */
+.masonry-caption {
+    display: block;
+    padding-top: 14px;
+    font-size: 11px;
+    line-height: 1.4;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.5);
+    transition: color .4s ease;
+}
+.masonry-trigger:hover .masonry-caption,
+.masonry-trigger:focus-visible .masonry-caption {
+    color: #fff;
+}
+
+/* modale */
+.modal-backdrop.show { opacity: .9; }
+.gallery-modal .modal-content {
+    position: relative;
+    background: #1b1b1b;
+    border: 0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.gallery-modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 5;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(0,0,0,.55);
+    color: #fff;
+    font-size: 26px;
+    line-height: 42px;
+    text-align: center;
+    cursor: pointer;
+    transition: background .3s ease, color .3s ease;
+}
+.gallery-modal-close:hover,
+.gallery-modal-close:focus-visible {
+    background: #fff;
+    color: #000;
+}
+.gallery-modal-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+}
+@media (min-width: 992px) {
+    .gallery-modal-grid { grid-template-columns: 65fr 35fr; }
+}
+.gallery-modal-media {
+    position: relative;
+    background: #000;
+    overflow: hidden;
+    max-height: 85vh;
+    min-height: 50vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: zoom-in;
+}
+.gallery-modal-media img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 60vh;
+    object-fit: contain;
+    transform-origin: var(--zx, 50%) var(--zy, 50%);
+    transition: transform .5s ease;
+}
+@media (min-width: 992px) {
+    .gallery-modal-media img { max-height: 85vh; }
+}
+.gallery-modal-media.is-zoomed { cursor: zoom-out; }
+.gallery-modal-media.is-zoomed img { transform: scale(2.2); }
+.gallery-modal-hint {
+    position: absolute;
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%);
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: rgba(0,0,0,.5);
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,.6);
+    white-space: nowrap;
+    pointer-events: none;
+    transition: opacity .3s ease;
+}
+.gallery-modal-media.is-zoomed .gallery-modal-hint { opacity: 0; }
+.gallery-modal-body {
+    display: flex;
+    flex-direction: column;
+    padding: 30px 25px;
+}
+@media (min-width: 992px) {
+    .gallery-modal-body { padding: 60px 40px 40px; }
+}
+.gallery-modal-index {
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.45);
+    margin-bottom: 15px;
+}
+.gallery-modal-body h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+.gallery-modal-body p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: rgba(255,255,255,.65);
+}
+.gallery-modal-nav {
+    display: flex;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 30px;
+}
+.gallery-modal-nav button {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 1px solid rgba(255,255,255,.6);
+    border-radius: 50%;
+    background: transparent;
+    color: #fff;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background .3s ease, color .3s ease, border-color .3s ease;
+}
+.gallery-modal-nav button:hover,
+.gallery-modal-nav button:focus-visible {
+    background: #fff;
+    color: #000;
+    border-color: #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+    .masonry-trigger img,
+    .masonry-caption,
+    .gallery-modal-media img,
+    .gallery-modal-hint,
+    .gallery-modal-close,
+    .gallery-modal-nav button { transition: none; }
+}
+
+/* ======= Responsive fixes =======
+   Correzioni trasversali per smartphone/tablet (320-1024px), sovrascrivono il template. */
+
+/* rete di sicurezza contro lo scroll orizzontale (clip non crea scroll container) */
+body { overflow-x: clip; }
+
+/* iOS/Android: 100vh ignora la barra indirizzi, usa svh dove supportato */
+@supports (height: 100svh) {
+    .header,
+    .parallax-header,
+    .parallax-header.full-height,
+    .slider-fade .owl-item,
+    .slider .owl-item,
+    .kenburns-section,
+    .video-fullscreen-wrap {
+        min-height: calc(100svh - 100px);
+    }
+}
+
+/* sfondi fixed non supportati su iOS: scroll su touch e fino a 1366px */
+@media (hover: none) and (pointer: coarse), (max-width: 1366px) {
+    .bg-fixed { background-attachment: scroll; }
+}
+
+/* frecce owl sempre visibili su touch (non esiste hover) */
+@media (hover: none) {
+    .owl-theme .owl-nav [class*=owl-] { opacity: 1; background: rgba(0,0,0,.35); }
+}
+
+/* titoli hero: niente overflow a 320-390px */
+@media (max-width: 575px) {
+    .header .caption h1,
+    .parallax-header h1,
+    .video-fullscreen-wrap h1,
+    .kenburns-inner .caption h1 {
+        font-size: clamp(28px, 9vw, 40px);
+        overflow-wrap: break-word;
+    }
+    .events-title { font-size: clamp(32px, 11vw, 50px); }
+    .event-item { padding: 24px 20px; }
+    .event-content h3 { font-size: 24px; overflow-wrap: anywhere; }
+    .no-events-box { padding: 40px 22px; }
+    .no-events-box h3 { font-size: 26px; }
+    .section-padding { padding: 80px 0; }
+    .not-found h2 { font-size: 110px; line-height: 110px; }
+    .btn-link { max-width: 100%; }
+    .progress-wrap { right: 15px; bottom: 15px; }
+}
+
+/* touch: aree minime 44px */
+.gallery-modal-close { width: 44px; height: 44px; line-height: 44px; }
+@media (hover: none) {
+    .masonry-trigger { min-height: 44px; }
+    .gallery-modal-hint { display: none; }
+}
+@media (max-width: 400px) {
+    .gallery-modal-body { padding: 24px 18px; }
+    .gallery-modal-body h3 { font-size: 24px; }
+    .masonry-gallery { column-gap: 16px; }
+    .masonry-item { margin-bottom: 20px; }
+}
+
+/* modale in orizzontale su schermi bassi (es. 844x390): immagine e testo affiancati */
+@media (max-height: 520px) and (orientation: landscape) {
+    .gallery-modal-grid { grid-template-columns: 60fr 40fr; }
+    .gallery-modal-media { min-height: 0; max-height: none; height: calc(100vh - 20px); }
+    .gallery-modal-media img { max-height: calc(100vh - 20px); }
+    .gallery-modal-body {
+        padding: 20px 18px;
+        max-height: calc(100vh - 20px);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    .gallery-modal-body h3 { font-size: 22px; margin-bottom: 10px; }
+    .gallery-modal-nav { padding-top: 16px; }
+}
+@supports (height: 100svh) {
+    @media (max-height: 520px) and (orientation: landscape) {
+        .gallery-modal-media { height: calc(100svh - 20px); }
+        .gallery-modal-media img { max-height: calc(100svh - 20px); }
+        .gallery-modal-body { max-height: calc(100svh - 20px); }
+    }
+}
+
+/* tablet: griglia artisti/card più compatta */
+@media (min-width: 576px) and (max-width: 991px) {
+    .artist-featured-text h2 { font-size: clamp(42px, 8vw, 64px); }
+}
+
+/* ======= Home hero (index.html) =======
+   Sfondo impostato via CSS (non più via data-background/JS) così il browser
+   lo scopre subito; in <head> c'è il preload con fetchpriority="high".
+   Versione leggera per mobile, piena per tablet/desktop. */
+.hero-home {
+    background-image: url(../images/slider/01-mobile.webp);
+    background-size: cover;
+    background-position: top center;
+}
+@media (min-width: 768px) {
+    .hero-home {
+        background-image: url(../images/slider/01.webp);
+    }
+}
+
+/* ======= Icone SVG (sostituiscono i font di icone) =======
+   Le <svg class="icon-svg"> ereditano dimensione (font-size) e colore (currentColor)
+   dai contenitori che prima ospitavano le <i> dei font Themify/Font Awesome. */
+.icon-svg {
+    width: 1em;
+    height: 1em;
+    display: inline-block;
+    vertical-align: -0.125em;
+    flex-shrink: 0;
+}
+/* social laterali (.social-ico-block): stesso box e centratura di .social-ico i */
+.social-ico .icon-svg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 14px;
+    height: 14px;
+    vertical-align: baseline;
+    opacity: 1;
+}
+.social-ico:hover .icon-svg {
+    opacity: .5;
+    cursor: pointer;
+}
+/* social footer: cerchio 45px, icona 15px bianca centrata */
+.footer-social-link li .icon-svg {
+    color: #fff;
+    width: 15px;
+    height: 15px;
+    vertical-align: middle;
+}
+/* pulsante menu mobile: icona centrata nel box del toggler */
+.navbar-toggler-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.navbar-toggler-icon .icon-svg {
+    width: 1.25em;
+    height: 1.25em;
+    vertical-align: baseline;
+}
+/* frecce dei caroselli Owl: centrate nel cerchio 55px, senza dipendere dal line-height */
+.owl-theme .owl-nav [class*=owl-] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+}
+.owl-theme .owl-nav [class*=owl-] .icon-svg {
+    width: 14px;
+    height: 14px;
+    vertical-align: baseline;
+}
+/* calendario "nessun evento": dimensione dal font-size del contenitore */
+.no-events-icon .icon-svg {
+    vertical-align: top;
 }

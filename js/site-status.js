@@ -27,8 +27,8 @@
 (function () {
     'use strict';
 
-    var STATO_SITO = "disponibile";   // "disponibile" | "chiuso"
-    var DATA_APERTURA = "";           // es. "2027-05-20T18:00:00+02:00" oppure ""
+    var STATO_SITO = "chiuso";        // "disponibile" | "chiuso"
+    var DATA_APERTURA = "2026-12-23T00:00:00+01:00";  // es. "2027-05-20T18:00:00+02:00" oppure ""
 
     var apertura = DATA_APERTURA ? new Date(DATA_APERTURA) : null;
     if (apertura && isNaN(apertura.getTime())) {
@@ -37,12 +37,17 @@
     }
     var aperturaRaggiunta = !!apertura && Date.now() >= apertura.getTime();
     var SITO_CHIUSO = String(STATO_SITO).trim().toLowerCase() === "chiuso" && !aperturaRaggiunta;
+    var ANTEPRIMA = /[?&]preview\b/.test(window.location.search);
 
     // configurazione letta da eventsEnd.html per il conto alla rovescia
+    // (in anteprima il conto compare anche a sito aperto, se la data è futura)
+    var contoAttivo = !!apertura && !aperturaRaggiunta && (SITO_CHIUSO || ANTEPRIMA);
     window.WH_STATO_SITO = {
         chiuso: SITO_CHIUSO,
-        apertura: SITO_CHIUSO && apertura ? apertura.getTime() : null
+        apertura: contoAttivo ? apertura.getTime() : null
     };
+    // eventsEnd.html mostra il testo "prossima edizione" invece di "edizione terminata"
+    if (contoAttivo) document.documentElement.classList.add('wh-countdown');
 
     // Percorsi assoluti dalla radice: il sito è servito da GitHub Pages su
     // welcomehomefestival.github.io (root). Funzionano anche dalla 404.html,
@@ -50,7 +55,7 @@
     var PAGINA_CHIUSURA = '/eventsEnd.html';
     var HOME = '/';
 
-    if (/[?&]preview\b/.test(window.location.search)) return;
+    if (ANTEPRIMA) return;
 
     // GitHub Pages serve la stessa pagina con e senza ".html" (/eventsEnd e /eventsEnd.html)
     var pagina = window.location.pathname.split('/').pop().replace(/\.html$/i, '');

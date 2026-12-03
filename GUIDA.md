@@ -91,7 +91,7 @@ var DATA_APERTURA = "";           // es. "2027-05-20T18:00:00+02:00" oppure ""
 ```
 
 Con il sito `"chiuso"`, se inserisci una data (es. `"2027-05-20T18:00:00+02:00"`):
-- la pagina `eventsEnd.html` mostra **"Il sito riapre tra"** con giorni, ore, minuti e secondi;
+- la pagina `eventsEnd.html` cambia testo: **"Torniamo presto"** e **"Il sito riapre tra"** con giorni, ore, minuti e secondi;
 - **alla data indicata il sito si riapre da solo**: niente più redirect, e chi è sulla pagina di chiusura viene portato alla home. Non serve fare un altro commit.
 
 Formato della data: `AAAA-MM-GGTHH:MM:SS` seguito dal fuso orario — **`+02:00`** con l'ora legale italiana (fine marzo–fine ottobre), **`+01:00`** con l'ora solare.
@@ -100,8 +100,8 @@ Con `""` il conto alla rovescia non compare e il sito resta chiuso finché non r
 | Configurazione | Cosa vede il visitatore |
 |---|---|
 | `STATO_SITO = "disponibile"` (data ignorata) | sito normale |
-| `STATO_SITO = "chiuso"`, `DATA_APERTURA = ""` | pagina di chiusura, senza conto alla rovescia |
-| `STATO_SITO = "chiuso"`, data **futura** | pagina di chiusura **con conto alla rovescia** |
+| `STATO_SITO = "chiuso"`, `DATA_APERTURA = ""` | pagina di chiusura "L'edizione 2026 è terminata", senza conto alla rovescia |
+| `STATO_SITO = "chiuso"`, data **futura** | pagina di chiusura "Torniamo presto" **con conto alla rovescia** |
 | `STATO_SITO = "chiuso"`, data **passata** | sito normale (riaperto automaticamente) |
 | `STATO_SITO = "chiuso"`, data scritta male | pagina di chiusura senza conto alla rovescia (per sicurezza il sito resta chiuso) |
 
@@ -121,10 +121,12 @@ Con `""` il conto alla rovescia non compare e il sito resta chiuso finché non r
 ### Anteprima senza cambiare lo stato
 Aggiungi `?preview` all'indirizzo:
 - con il sito **chiuso**: `https://welcomehomefestival.github.io/index.html?preview` mostra il sito normale;
-- con il sito **aperto**: `https://welcomehomefestival.github.io/eventsEnd.html?preview` mostra la pagina di chiusura.
+- con il sito **aperto**: `https://welcomehomefestival.github.io/eventsEnd.html?preview` mostra la pagina di chiusura (con il conto alla rovescia se `DATA_APERTURA` è già una data futura: utile per provarlo prima di chiudere).
 
 ### Prima di chiudere
-Controlla il testo di `eventsEnd.html` (anno dell'edizione, ringraziamenti): è una pagina HTML semplice, il testo è nel blocco `<h1>` e nel paragrafo `description`.
+Controlla il testo di `eventsEnd.html`: ci sono due versioni, e la pagina mostra da sola quella giusta.
+- blocco `solo-terminato` → "L'edizione 2026 è terminata" + ringraziamenti (sito chiuso senza data): **aggiorna l'anno** a ogni edizione;
+- blocco `solo-countdown` → "Torniamo presto" + conto alla rovescia (sito chiuso con `DATA_APERTURA`). Per mettere l'anno di riapertura nel testo scrivi `<span data-anno-apertura></span>`: si compila da solo con l'anno di `DATA_APERTURA`.
 
 ---
 

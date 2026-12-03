@@ -13,7 +13,8 @@
     <meta name="keywords" content="festival, fotografia, arte, campobasso, exhibition">
     <meta name="author" content="Welcome Home Festival">
 
-    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+    <link rel="apple-touch-icon" href="images/favicon-180.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,11 +23,10 @@
             href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap"
             rel="stylesheet">
 
-    <link rel="stylesheet" href="css/plugins.css">
+    <!-- interruttore "sito chiuso": vedi js/site-status.js -->
+    <script src="/js/site-status.js"></script>
+    <link rel="stylesheet" href="css/plugins.min.css">
     <link rel="stylesheet" href="css/style.css">
-<!--    <script>-->
-<!--        window.location.replace("eventsEnd.html");-->
-<!--    </script>-->
 
 </head>
 
@@ -55,8 +55,8 @@
 
 <!-- Social -->
 <div class="social-ico-block">
-    <a href="https://www.instagram.com/welcomehomefestival/" target="_blank" class="social-ico">
-        <i class="fa-brands fa-instagram"></i>
+    <a href="https://www.instagram.com/welcomehomefestival/" aria-label="Instagram" target="_blank" rel="noopener" class="social-ico">
+        <svg class="icon-svg icon-instagram" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="1em" height="1em"><path fill="currentColor" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
     </a>
 </div>
 
@@ -66,326 +66,30 @@
 
 <!-- EVENTS -->
 <section class="events-section section-padding">
-
-    <div class="container">
-
-        <div class="row justify-content-center">
-
-            <div class="col-lg-8 text-center">
-
-                <span class="events-subtitle">
-                    Program
-                </span>
-
-                <h1 class="events-title wow" data-splitting>
-                    Upcoming Events
-                </h1>
-
-                <div class="no-events-box mt-5">
-
-                    <div class="no-events-icon">
-                        <i class="fa-regular fa-calendar"></i>
-                    </div>
-
-                    <h3>Programma in aggiornamento</h3>
-
-                    <p>
-                        Stiamo lavorando ai prossimi appuntamenti del
-                        <strong>Welcome Home Festival</strong>.
-                        Torna presto per scoprire mostre, talk, workshop
-                        e incontri con gli artisti.
-                    </p>
-
-                </div>
-
-            </div>
-
-        </div>
-
+  <div class="container">
+    <div class="row justify-content-center mb-60">
+      <div class="col-lg-8 text-center events-header">
+        <h6 class="wow" data-splitting>Program</h6>
+        <h1 class="wow" data-splitting>Upcoming Events</h1>
+      </div>
     </div>
-
+    <div class="row justify-content-center">
+      <div class="col-xl-9 col-lg-10">
+        <!-- Gli eventi NON si scrivono qui: si aggiungono in js/events-data.js
+             (istruzioni in testa al file). La lista viene riempita da js/events.js. -->
+        <ol class="events-list"></ol>
+        <div class="events-empty wow fadeInUp">
+          <span class="events-empty-label">Programma in aggiornamento</span>
+          <p>Stiamo lavorando ai prossimi appuntamenti del <strong>Welcome Home Festival</strong>. Torna presto per scoprire mostre, talk, workshop e incontri con gli artisti.</p>
+          <div class="events-empty-actions">
+            <div class="btn-wrap"><div class="btn-link"> <a href="https://www.instagram.com/welcomehomefestival/" target="_blank" rel="noopener">Seguici su Instagram</a> <span class="btn-block color1 animation-bounce"></span> </div></div>
+            <div class="btn-wrap"><div class="btn-link"> <a href="gallery.html">Vai alla gallery</a> <span class="btn-block color1 animation-bounce"></span> </div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
-
-<!--<section class="events-section section-padding">-->
-
-<!--    <div class="container-fluid">-->
-
-<!--        &lt;!&ndash; TITLE &ndash;&gt;-->
-<!--        <div class="row justify-content-center mb-60">-->
-<!--            <div class="col-lg-8 text-center">-->
-<!--                <span class="events-subtitle">Program</span>-->
-<!--                <h1 class="events-title wow" data-splitting>-->
-<!--                    Upcoming Events-->
-<!--                </h1>-->
-<!--            </div>-->
-<!--        </div>-->
-
-<!--        &lt;!&ndash; EVENTS LIST &ndash;&gt;-->
-<!--        <div class="row justify-content-center">-->
-
-<!--            <div class="col-xl-9 col-lg-10">-->
-
-<!--                &lt;!&ndash; EVENT &ndash;&gt;-->
-<!--                <div class="event-item">-->
-
-<!--                    <div class="event-date">-->
-<!--                        <span>26</span>-->
-<!--                        <small>Maggio</small>-->
-<!--                    </div>-->
-
-<!--                    <div class="event-content">-->
-<!--                        <h3>OPENING</h3>-->
-<!--                        <p>-->
-<!--                            Circolo Sannitico, Piazza Pepe-->
-<!--                            <br/>h.19:00-->
-<!--                        </p>-->
-<!--                    </div>-->
-
-<!--                    <div class="event-link">-->
-<!--                        <a>Accesso Libero</a>-->
-<!--                    </div>-->
-<!--                </div>-->
-
-<!--                &lt;!&ndash; EVENT &ndash;&gt;-->
-<!--                <div class="event-item">-->
-
-<!--                    <div class="event-date">-->
-<!--                        <span>28</span>-->
-<!--                        <small>Maggio</small>-->
-<!--                    </div>-->
-
-<!--                    <div class="event-content">-->
-<!--                        <h3>IF YOU WANNA BE MY LOVER PODCAST</h3>-->
-<!--                        <p>-->
-<!--                            Circolo Sannitico, Piazza Pepe-->
-<!--                            <br/>h.17:00-->
-<!--                        </p>-->
-<!--                    </div>-->
-
-<!--                    <div class="event-link">-->
-<!--                        <a>Accesso Libero</a>-->
-<!--                    </div>-->
-<!--                </div>-->
-
-<!--                &lt;!&ndash; EVENT &ndash;&gt;-->
-<!--                <div class="event-item">-->
-
-<!--                    <div class="event-date">-->
-<!--                        <span>29</span>-->
-<!--                        <small>Maggio</small>-->
-<!--                    </div>-->
-
-<!--                    <div class="event-content">-->
-<!--                        <h3>NOW IS NOT THE RIGHT TIME</h3>-->
-<!--                        <p>-->
-<!--                            Talk con il fotografo Peter Pflügler in dialogo con la dotteressa Mariangela D'Ambrosio, Mino Pasqualone.-->
-<!--                            <br/>Interpresta la Dot. Valeria del Cioppo-->
-<!--                            <br/>Circolo Sannitico, Piazza Pepe-->
-<!--                            <br/>h.18:30-->
-<!--                        </p>-->
-<!--                    </div>-->
-
-<!--                    <div class="event-link">-->
-<!--                        <a>Accesso Libero</a>-->
-<!--                    </div>-->
-
-<!--                </div>-->
-
-<!--                &lt;!&ndash; EVENT &ndash;&gt;-->
-<!--                <div class="event-item">-->
-
-<!--                    <div class="event-date">-->
-<!--                        <span>30</span>-->
-<!--                        <small>Maggio</small>-->
-<!--                    </div>-->
-
-<!--                    <div class="event-content">-->
-<!--                        <h3>LETTURE PORTFOLIO</h3>-->
-<!--                        <p>-->
-<!--                            A cura di  Laura Tota-->
-<!--                            <br/><strong> Evento gratuito a numero limitato con registrazione e selezione </strong>-->
-<!--                            <br/>h.10:30-->
-<!--                        </p>-->
-<!--                    </div>-->
-
-<!--                    <div class="event-link">-->
-<!--                        <a href="https://forms.gle/72feYr28mijtVBqd9">Iscriviti</a>-->
-<!--                    </div>-->
-
-<!--                </div>-->
-
-<!--                &lt;!&ndash; EVENT &ndash;&gt;-->
-<!--                <div class="event-item">-->
-
-<!--                    <div class="event-date">-->
-<!--                        <span>30</span>-->
-<!--                        <small>Maggio</small>-->
-<!--                    </div>-->
-
-<!--                    <div class="event-content">-->
-<!--                        <h3>ANIMA DENTRO</h3>-->
-<!--                        <p>-->
-<!--                            One Night Exhibit a cura di Gianluca d'Ottavio-->
-<!--                            <br/>Circolo Sannitico, Piazza Pepe-->
-<!--                            <br/>h.22:30-->
-<!--                        </p>-->
-<!--                    </div>-->
-
-<!--                    <div class="event-link">-->
-<!--                        <a>Accesso Libero</a>-->
-<!--                    </div>-->
-
-<!--                </div>-->
-
-<!--                &lt;!&ndash; EVENT &ndash;&gt;-->
-<!--                <div class="event-item">-->
-
-<!--                    <div class="event-date">-->
-<!--                        <span>31</span>-->
-<!--                        <small>Maggio</small>-->
-<!--                    </div>-->
-
-<!--                    <div class="event-content">-->
-<!--                        <h3>UN CUORE TRA LE NUVOLE</h3>-->
-<!--                        <p>-->
-<!--                            Atelier esperienziale per grandi e piccini a cura di Ki-lab e Sara Fatticcio-->
-<!--                            <br/><strong>Evento gratuito su registrazione </strong>-->
-<!--                            <br/>Circolo Sannitico, Piazza Pepe-->
-<!--                            <br/>h.10:30-->
-<!--                        </p>-->
-<!--                    </div>-->
-
-<!--                    <div class="event-link">-->
-<!--                        <a href="https://www.eventbrite.com/e/un-cuore-tra-le-nuvole-workshop-tickets-1989775586342?aff=oddtdtcreator">Iscriviti</a>-->
-<!--                    </div>-->
-
-<!--                </div>-->
-
-<!--                &lt;!&ndash; EVENT &ndash;&gt;-->
-<!--                <div class="event-item">-->
-
-<!--                    <div class="event-date">-->
-<!--                        <span>31</span>-->
-<!--                        <small>Maggio</small>-->
-<!--                    </div>-->
-
-<!--                    <div class="event-content">-->
-<!--                        <h3>NEL TUO MARE</h3>-->
-<!--                        <p>-->
-<!--                            Talk con gli autori della mostra in dialogo con la curatrice Rosanna Fanzo-->
-<!--                            <br/>Spazio Stuso, Piazza Pepe-->
-<!--                            <br/>h.11:00-->
-<!--                        </p>-->
-<!--                    </div>-->
-
-<!--                    <div class="event-link">-->
-<!--                        <a>Accesso Libero</a>-->
-<!--                    </div>-->
-
-<!--                </div>-->
-
-<!--                &lt;!&ndash; EVENT &ndash;&gt;-->
-<!--                <div class="event-item">-->
-
-<!--                    <div class="event-date">-->
-<!--                        <span>31</span>-->
-<!--                        <small>Maggio</small>-->
-<!--                    </div>-->
-
-<!--                    <div class="event-content">-->
-<!--                        <h3>OCCHI DI VELO</h3>-->
-<!--                        <p>-->
-<!--                            Performance in Site Specific di Alisia lalicicco-->
-<!--                            <br/>Circolo Sannitico, Piazza Pepe-->
-<!--                            <br/>h. 18:00 - 19:00 - 20:00-->
-<!--                        </p>-->
-<!--                    </div>-->
-
-<!--                    <div class="event-link">-->
-<!--                        <a>Accesso Libero</a>-->
-<!--                    </div>-->
-
-<!--                </div>-->
-
-<!--                &lt;!&ndash; EVENT &ndash;&gt;-->
-<!--                <div class="event-item">-->
-
-<!--                    <div class="event-date">-->
-<!--                        <span>02</span>-->
-<!--                        <small>Giugno</small>-->
-<!--                    </div>-->
-
-<!--                    <div class="event-content">-->
-<!--                        <h3>BREAKFAST IN VILLA</h3>-->
-<!--                        <p>-->
-<!--                            Colazione e dj-set con Donpero-->
-<!--                            <br/><strong>Evento gratuito su registrazione </strong>-->
-<!--                            <br/>Spazio Sfuso, Piazza Pepe-->
-<!--                            <br/>h. 11:00-->
-<!--                        </p>-->
-<!--                    </div>-->
-
-<!--                    <div class="event-link">-->
-<!--                        <a href="https://www.eventbrite.it/e/breakfast-in-villa-tickets-1989775701687?aff=oddtdtcreator">Iscriviti</a>-->
-<!--                    </div>-->
-
-<!--                </div>-->
-
-<!--                &lt;!&ndash; EVENT &ndash;&gt;-->
-<!--                <div class="event-item">-->
-
-<!--                    <div class="event-date">-->
-<!--                        <span>03</span>-->
-<!--                        <small>Giugno</small>-->
-<!--                    </div>-->
-
-<!--                    <div class="event-content">-->
-<!--                        <h3>MARITACI</h3>-->
-<!--                        <p>-->
-<!--                            Performance di Danza Contemporanea di ANAM in collaborazione con Raffaello Lombardi-->
-<!--                            <br/>Circolo Sannitico, Piazza Pepe-->
-<!--                            <br/>h.19:00-->
-<!--                        </p>-->
-<!--                    </div>-->
-
-<!--                    <div class="event-link">-->
-<!--                        <a>Accesso Libero</a>-->
-<!--                    </div>-->
-
-<!--                </div>-->
-
-<!--                &lt;!&ndash; EVENT &ndash;&gt;-->
-<!--                <div class="event-item">-->
-
-<!--                    <div class="event-date">-->
-<!--                        <span>04</span>-->
-<!--                        <small>Giugno</small>-->
-<!--                    </div>-->
-
-<!--                    <div class="event-content">-->
-<!--                        <h3>LA MOTO</h3>-->
-<!--                        <p>-->
-<!--                            Proiezione del corto e talk con il regista Matteo Giampetruzzi in dialogo con Monica Bucci-->
-<!--                            <br/><strong style="color: red">Vietato l'ingresso ai minori di 18 anni</strong>-->
-<!--                            <br/><strong>Evento gratuito su registrazione</strong>-->
-<!--                            <br/>Cinema Alphaville, Via Muricchio, 1-->
-<!--                            <br/>h.19:00-->
-<!--                        </p>-->
-<!--                    </div>-->
-
-<!--                    <div class="event-link">-->
-<!--                        <a href="https://www.eventbrite.com/e/la-moto-tickets-1989775420847?aff=oddtdtcreator">Iscriviti</a>-->
-<!--                    </div>-->
-
-<!--                </div>-->
-
-<!--            </div>-->
-
-<!--        </div>-->
-
-<!--    </div>-->
-
-<!--</section>-->
 
 <!-- Testimonials -->
 <div id="testimonials-container"></div>
@@ -396,16 +100,13 @@
 <!-- JS -->
 <script src="js/plugins/jquery-3.7.1.min.js"></script>
 <script src="js/plugins/jquery-migrate-3.5.0.min.js"></script>
-<script src="js/plugins/imagesloaded.pkgd.min.js"></script>
-<script src="js/plugins/jquery.isotope.v3.0.2.js"></script>
 <script src="js/plugins/popper.min.js"></script>
 <script src="js/plugins/bootstrap.min.js"></script>
-<script src="js/plugins/owl.carousel.min.js"></script>
-<script src="js/plugins/jquery.magnific-popup.min.js"></script>
-<script src="js/plugins/YouTubePopUp.js"></script>
 <script src="js/plugins/jquery.easing.1.3.js"></script>
 <script src="js/plugins/scrollIt.min.js"></script>
 <script src="js/plugins/wow.js"></script>
+<script src="js/events-data.js"></script>
+<script src="js/events.js"></script>
 <script src="js/custom.js"></script>
 
 <script>

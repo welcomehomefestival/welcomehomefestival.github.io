@@ -38,6 +38,7 @@
 (function () {
     'use strict';
     var wind = $(window);
+    var svgPrev = '<svg class="icon-svg icon-angle-left" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="1em" height="1em"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg>', svgNext = '<svg class="icon-svg icon-angle-right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="1em" height="1em"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>';
     
     /*----------------------------------------------------
       1. ScrollIt
@@ -85,14 +86,14 @@
         , handlePreloader: function () {
             // Kapanma koşulları: DOM hazır olunca, max 2 sn fallback
             $(document).ready(function () {
-                $("#preloader").fadeOut(600);
-                $(".preloader-bg").delay(400).fadeOut(600);
+                $("#preloader").fadeOut(300);
+                $(".preloader-bg").delay(150).fadeOut(300);
             });
             // Ek güvenlik için max 2 saniye fallback
             setTimeout(function () {
-                $("#preloader").fadeOut(600);
-                $(".preloader-bg").delay(400).fadeOut(600);
-            }, 2000);
+                $("#preloader").fadeOut(300);
+                $(".preloader-bg").delay(150).fadeOut(300);
+            }, 1200);
         }
     };
     $(document).ready(function () {
@@ -103,22 +104,29 @@
     /*----------------------------------------------------
       4. Navbar scrolling background
     ----------------------------------------------------*/
-    wind.on("scroll", function () {
-        var bodyScroll = wind.scrollTop(),
-            navbar = $(".navbar"),
-            logo = $(".navbar .logo> img");
-        if (bodyScroll > 100) {
-            navbar.addClass("nav-scroll");
-        } else {
-            navbar.removeClass("nav-scroll");
+    // aggiornata al massimo una volta per frame e solo quando lo stato cambia davvero;
+    // la navbar arriva via .load(), quindi si riallinea anche a ogni ajaxComplete
+    var navTicking = false;
+    function updateNavbar() {
+        navTicking = false;
+        var navbar = $(".navbar"),
+            scrolled = wind.scrollTop() > 100;
+        if (navbar.length && navbar.hasClass("nav-scroll") !== scrolled) {
+            navbar.toggleClass("nav-scroll", scrolled);
         }
-        logo.attr('src', 'images/welcomehome_logo.png');
-    });
+    }
+    window.addEventListener("scroll", function () {
+        if (!navTicking) {
+            navTicking = true;
+            window.requestAnimationFrame(updateNavbar);
+        }
+    }, { passive: true });
+    $(document).ajaxComplete(updateNavbar);
     
     /*----------------------------------------------------
       5. Close navbar-collapse when a  clicked 
     ----------------------------------------------------*/
-    $(document).on('click', '.navbar-nav .dropdown-item a', function () {
+    $(document).on('click', '.navbar-nav .dropdown-item a, .navbar-nav .nav-link', function () {
         $(".navbar-collapse").removeClass("show");
     });
 
@@ -126,17 +134,23 @@
     /*----------------------------------------------------
       6. Rolling text
     ----------------------------------------------------*/
-    $('.rolling-text').each(function () {
-        const $el = $(this);
-        const innerText = $el.text();
-        $el.empty(); // iÃ§eriÄŸi temizle
-        const $textContainer = $('<div>').addClass('block');
-        for (const letter of innerText) {
-            const $span = $('<span>').addClass('letter').text(letter.trim() === '' ? '\xa0' : letter);
-            $textContainer.append($span);
-        }
-        $el.append($textContainer).append($textContainer.clone());
-    });
+    // idempotente: la navbar arriva dopo via .load(), quindi si richiama anche a ogni ajaxComplete
+    function initRollingText() {
+        $('.rolling-text').each(function () {
+            const $el = $(this);
+            if ($el.children('.block').length) return; // gia' inizializzato
+            const innerText = $el.text();
+            $el.empty();
+            const $textContainer = $('<div>').addClass('block');
+            for (const letter of innerText) {
+                const $span = $('<span>').addClass('letter').text(letter.trim() === '' ? '\xa0' : letter);
+                $textContainer.append($span);
+            }
+            $el.append($textContainer).append($textContainer.clone());
+        });
+    }
+    initRollingText();
+    $(document).ajaxComplete(initRollingText);
     $(document).on('mouseenter', '.rolling-text', function () {
         $(this).removeClass('play');
     });
@@ -158,7 +172,7 @@
     $(document).ready(function () {
         var owl = $('.header .owl-carousel');
         // Slider owlCarousel - (Inner Page Slider)
-        $('.slider .owl-carousel').owlCarousel({
+        if ($.fn.owlCarousel) $('.slider .owl-carousel').owlCarousel({
             items: 1
             , loop: true
             , dots: true
@@ -166,7 +180,7 @@
             , autoplay: false
             , autoplayTimeout: 5000
             , nav: false
-            , navText: ['<i class="ti-angle-left" aria-hidden="true"></i>', '<i class="ti-angle-right" aria-hidden="true"></i>']
+            , navText: [svgPrev, svgNext]
             , responsiveClass: true
             , responsive: {
                 0: {
@@ -180,7 +194,7 @@
                 , }
             }
         });
-        $('.slider-fade .owl-carousel').owlCarousel({
+        if ($.fn.owlCarousel) $('.slider-fade .owl-carousel').owlCarousel({
             items: 1
             , loop: true
             , dots: true
@@ -189,7 +203,7 @@
             , autoplayTimeout: 5000
             , animateOut: 'fadeOut'
             , nav: false
-            , navText: ['<i class="ti-angle-left" aria-hidden="true"></i>', '<i class="ti-angle-right" aria-hidden="true"></i>']
+            , navText: [svgPrev, svgNext]
         });
         owl.on('changed.owl.carousel', function (event) {
             var item = event.item.index - 2; // Position of the current item
@@ -205,14 +219,14 @@
     /*----------------------------------------------------
       9. Team owlCarousel
     ----------------------------------------------------*/
-    $('.team .owl-carousel').owlCarousel({
+    if ($.fn.owlCarousel) $('.team .owl-carousel').owlCarousel({
         loop: true
         , margin: 30
         , dots: false
         , mouseDrag: true
         , autoplay: false
         , nav: false
-        , navText: ["<span class='lnr ti-angle-left'></span>", "<span class='lnr ti-angle-right'></span>"]
+        , navText: [svgPrev, svgNext]
         , responsiveClass: true
         , responsive: {
             0: {
@@ -231,7 +245,7 @@
     /*----------------------------------------------------
       10. Services owlCarousel
     ----------------------------------------------------*/
-    $('.services .owl-carousel').owlCarousel({
+    if ($.fn.owlCarousel) $('.services .owl-carousel').owlCarousel({
         loop: true
         , margin: 20
         , mouseDrag: true
@@ -239,7 +253,7 @@
         , dots: false
         , autoplayHoverPause: true
         , nav: false
-        , navText: ["<span class='lnr ti-angle-left'></span>", "<span class='lnr ti-angle-right'></span>"]
+        , navText: [svgPrev, svgNext]
         , responsiveClass: true
         , responsive: {
             0: {
@@ -258,14 +272,14 @@
     /*----------------------------------------------------
       11. Services 2 owlCarousel
     ----------------------------------------------------*/
-    $('.services2 .owl-carousel').owlCarousel({
+    if ($.fn.owlCarousel) $('.services2 .owl-carousel').owlCarousel({
         loop: true
         , margin: 15
         , mouseDrag: true
         , autoplay: false
         , dots: false
         , nav: false
-        , navText: ["<span class='lnr ti-angle-left'></span>", "<span class='lnr ti-angle-right'></span>"]
+        , navText: [svgPrev, svgNext]
         , autoplayHoverPause: true
         , responsiveClass: true
         , responsive: {
@@ -286,7 +300,7 @@
     /*----------------------------------------------------
       13. Gallery owlCarousel for Portfolio
     ----------------------------------------------------*/
-    $('.gallery-item .owl-carousel').owlCarousel({
+    if ($.fn.owlCarousel) $('.gallery-item .owl-carousel').owlCarousel({
         loop: true
         , margin: 15
         , mouseDrag: true
@@ -311,14 +325,14 @@
     /*----------------------------------------------------
       14. Testimonials owlCarousel
     ----------------------------------------------------*/
-    $('.testimonials .owl-carousel').owlCarousel({
+    if ($.fn.owlCarousel) $('.testimonials .owl-carousel').owlCarousel({
         loop: true
         , margin: 30
         , mouseDrag: true
         , autoplay: false
         , dots: false
         , nav: false
-        , navText: ["<span class='lnr ti-angle-left'></span>", "<span class='lnr ti-angle-right'></span>"]
+        , navText: [svgPrev, svgNext]
         , responsiveClass: true
         , responsive: {
             0: {
@@ -336,7 +350,7 @@
     /*----------------------------------------------------
       15. MagnificPopup
     ----------------------------------------------------*/
-    $('.img-zoom').magnificPopup({
+    if ($.fn.magnificPopup) $('.img-zoom').magnificPopup({
         type: "image"
         , closeOnContentClick: !0
         , mainClass: "mfp-fade"
@@ -346,7 +360,7 @@
             , preload: [0, 1]
         }
     })
-    $('.magnific-youtube, .magnific-vimeo, .magnific-custom').magnificPopup({
+    if ($.fn.magnificPopup) $('.magnific-youtube, .magnific-vimeo, .magnific-custom').magnificPopup({
         disableOn: 700
         , type: 'iframe'
         , mainClass: 'mfp-fade'
@@ -358,12 +372,12 @@
     /*----------------------------------------------------
       16. YouTubePopUp
     ----------------------------------------------------*/
-    $("a.vid").YouTubePopUp();
+    if ($.fn.YouTubePopUp) $("a.vid").YouTubePopUp();
     
     /*----------------------------------------------------
       17. Parallaxie
     ----------------------------------------------------*/
-    $('.parallaxie').parallaxie({
+    if ($.fn.parallaxie) $('.parallaxie').parallaxie({
         speed: 0.2
         , size: "cover"
     });
@@ -588,7 +602,7 @@
         message.text(response);
         setTimeout(function () {
             message.fadeOut();
-        }, 2000);
+        }, 1200);
         form.find('input:not([type="submit"]), textarea').val('');
     }
     // fail function
@@ -597,7 +611,7 @@
         message.text(data.responseText);
         setTimeout(function () {
             message.fadeOut();
-        }, 2000);
+        }, 1200);
     }
     form.submit(function (e) {
         e.preventDefault();
@@ -732,7 +746,7 @@
     /*----------------------------------------------------
       31. Isotope Active Masonry Gallery
     ----------------------------------------------------*/
-    $('.gallery-items').imagesLoaded(function () {
+    if ($.fn.imagesLoaded && $.fn.isotope) $('.gallery-items').imagesLoaded(function () {
         // Add isotope on click filter function
         $('.gallery-filter li').on('click', function () {
             $(".gallery-filter li").removeClass("active");

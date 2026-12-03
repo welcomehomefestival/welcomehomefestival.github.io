@@ -3,10 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- interruttore "sito chiuso": vedi js/site-status.js -->
+    <script src="/js/site-status.js"></script>
 
     <title>Welcome Home Festival</title>
 
-    <link rel="icon" href="images/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+    <link rel="apple-touch-icon" href="images/favicon-180.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,15 +46,6 @@
         }
 
         /* Background image */
-        body::before{
-            content:"";
-            position:fixed;
-            inset:0;
-            background:url("images/home-slider/1.webp") center center/cover no-repeat;
-            filter:grayscale(100%);
-            opacity:.15;
-            z-index:0;
-        }
 
         /* Dark overlay */
         body::after{
@@ -74,6 +68,7 @@
         .logo{
             width:220px;
             max-width:80%;
+            height:auto;
             margin-bottom:50px;
             opacity:0;
             animation:fadeUp 1s ease forwards;
@@ -188,6 +183,61 @@
             }
         }
 
+        /* Testo alternativo: html.wh-countdown è impostata da js/site-status.js */
+        .solo-countdown{ display:none; }
+        .wh-countdown .solo-countdown{ display:block; }
+        .wh-countdown .solo-terminato{ display:none; }
+
+        /* Conto alla rovescia (visibile solo se DATA_APERTURA è impostata in js/site-status.js) */
+        .countdown{
+            margin-top:50px;
+            opacity:0;
+            animation:fadeUp 1s ease .7s forwards;
+        }
+        .countdown[hidden]{
+            display:none;
+        }
+        .countdown-label,
+        .countdown-date{
+            display:block;
+            font-size:12px;
+            letter-spacing:4px;
+            text-transform:uppercase;
+            color:rgba(255,255,255,.55);
+        }
+        .countdown-grid{
+            display:flex;
+            justify-content:center;
+            gap:28px;
+            margin:22px 0;
+        }
+        .countdown-grid > div{
+            min-width:64px;
+        }
+        .countdown-num{
+            display:block;
+            font-size:48px;
+            font-weight:900;
+            line-height:1;
+            font-variant-numeric:tabular-nums;
+        }
+        .countdown-unit{
+            display:block;
+            margin-top:8px;
+            font-size:11px;
+            letter-spacing:3px;
+            text-transform:uppercase;
+            color:rgba(255,255,255,.55);
+        }
+        @media (max-width:430px){
+            .countdown-grid{ gap:14px; }
+            .countdown-grid > div{ min-width:52px; }
+            .countdown-num{ font-size:34px; }
+        }
+        @media (prefers-reduced-motion: reduce){
+            .countdown{ animation:none; opacity:1; }
+        }
+
     </style>
 </head>
 
@@ -196,32 +246,95 @@
 <div class="container">
 
     <img
-            src="images/welcomehome_logo.png"
+            src="images/welcomehome_logo.webp" width="600" height="131"
             alt="Welcome Home Festival"
             class="logo">
 
+    <!-- Due versioni del testo: la pagina sceglie da sola quale mostrare.
+         .solo-terminato → sito chiuso SENZA data di riapertura (edizione appena finita)
+         .solo-countdown → sito chiuso CON DATA_APERTURA in js/site-status.js (prossima edizione in arrivo)
+         Per mostrare l'anno di riapertura nel testo usa <span data-anno-apertura></span> (preso da DATA_APERTURA). -->
     <div class="small-title">
         Welcome Home Festival
     </div>
 
-    <h1>
-        L'edizione 2026<br>
-        è terminata
-    </h1>
+    <div class="solo-terminato">
+        <h1>
+            L'edizione 2026<br>
+            è terminata
+        </h1>
 
-    <p class="description">
-        Grazie a tutti gli artisti, i visitatori, i partner e i volontari
-        che hanno reso possibile questa edizione del festival.
-        Ci rivedremo presto con nuovi progetti, nuove mostre e nuove storie.
-    </p>
+        <p class="description">
+            Grazie a tutti gli artisti, i visitatori, i partner e i volontari
+            che hanno reso possibile questa edizione del festival.
+            Ci rivedremo presto con nuovi progetti, nuove mostre e nuove storie.
+        </p>
+    </div>
+
+    <div class="solo-countdown">
+        <h1>
+            Torniamo<br>
+            presto
+        </h1>
+
+        <p class="description">
+            Stiamo preparando qualcosa di nuovo:
+            nuovi artisti, nuove mostre e nuove storie da Campobasso.
+            Il sito riapre allo scadere del conto alla rovescia.
+        </p>
+    </div>
+
+    <!-- Conto alla rovescia: compare da solo se in js/site-status.js è impostata DATA_APERTURA -->
+    <div class="countdown" hidden>
+        <span class="countdown-label">Il sito riapre tra</span>
+        <div class="countdown-grid" aria-hidden="true">
+            <div><span class="countdown-num" data-unita="giorni">00</span><span class="countdown-unit">giorni</span></div>
+            <div><span class="countdown-num" data-unita="ore">00</span><span class="countdown-unit">ore</span></div>
+            <div><span class="countdown-num" data-unita="minuti">00</span><span class="countdown-unit">minuti</span></div>
+            <div><span class="countdown-num" data-unita="secondi">00</span><span class="countdown-unit">secondi</span></div>
+        </div>
+        <span class="countdown-date"></span>
+    </div>
 
     <div class="social">
-        <a href="https://www.instagram.com/welcomehomefestival/" target="_blank">
+        <a href="https://www.instagram.com/welcomehomefestival/" target="_blank" rel="noopener">
             Seguici su Instagram
         </a>
     </div>
 
 </div>
 
+<script>
+/* Conto alla rovescia verso DATA_APERTURA (js/site-status.js).
+   Allo scadere porta alla home: da quel momento il sito è disponibile. */
+(function () {
+    var cfg = window.WH_STATO_SITO, box = document.querySelector('.countdown');
+    if (!cfg || !cfg.apertura || !box) return;
+    var nums = {};
+    box.querySelectorAll('[data-unita]').forEach(function (el) { nums[el.getAttribute('data-unita')] = el; });
+    var data = new Date(cfg.apertura);
+    document.querySelectorAll('[data-anno-apertura]').forEach(function (el) { el.textContent = data.getFullYear(); });
+    box.querySelector('.countdown-date').textContent = data.toLocaleString('it-IT', {
+        day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit'
+    });
+    box.setAttribute('aria-label', 'Il sito riapre il ' + box.querySelector('.countdown-date').textContent);
+    box.hidden = false;
+    function due(n) { return n < 10 ? '0' + n : String(n); }
+    function aggiorna() {
+        var resto = Math.max(0, Math.floor((cfg.apertura - Date.now()) / 1000));
+        if (resto === 0) {
+            clearInterval(timer);
+            if (!/[?&]preview\b/.test(window.location.search)) window.location.replace('/');
+            return;
+        }
+        nums.giorni.textContent = due(Math.floor(resto / 86400));
+        nums.ore.textContent = due(Math.floor(resto % 86400 / 3600));
+        nums.minuti.textContent = due(Math.floor(resto % 3600 / 60));
+        nums.secondi.textContent = due(resto % 60);
+    }
+    var timer = setInterval(aggiorna, 1000);
+    aggiorna();
+})();
+</script>
 </body>
 </html>

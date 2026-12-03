@@ -1,0 +1,5 @@
+# Configurazione di GitHub Pages (Jekyll).
+# Documenti interni del progetto da NON pubblicare sul sito.
+exclude:
+  - CLAUDE.md
+  - GUIDA.md

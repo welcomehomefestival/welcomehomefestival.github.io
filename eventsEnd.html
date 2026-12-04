@@ -321,7 +321,7 @@
     box.hidden = false;
     function due(n) { return n < 10 ? '0' + n : String(n); }
     function aggiorna() {
-        var resto = Math.max(0, Math.floor((cfg.apertura - Date.now()) / 1000));
+        var resto = Math.max(0, Math.floor((cfg.apertura - (Date.now() + (cfg.spostamento || 0))) / 1000));
         if (resto === 0) {
             clearInterval(timer);
             if (!/[?&]preview\b/.test(window.location.search)) window.location.replace('/');

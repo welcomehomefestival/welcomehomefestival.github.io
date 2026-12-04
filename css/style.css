@@ -4573,9 +4573,13 @@ a.artist-card:not(.is-placeholder):hover .artist-card-media img {
     background: transparent;
     color: inherit;
 }
+/* focus da tastiera discreto: linea sottile sulla foto (segue gli angoli arrotondati)
+   + titolo bianco (regola :focus-visible della didascalia) */
 .masonry-trigger:focus-visible {
-    outline: 2px solid #fff;
-    outline-offset: 3px;
+    outline: none;
+}
+.masonry-trigger:focus-visible img {
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .45);
 }
 .masonry-trigger img {
     display: block;
@@ -4708,9 +4712,24 @@ a.artist-card:not(.is-placeholder):hover .artist-card-media img {
     margin-bottom: 20px;
 }
 .gallery-modal-body p {
-    font-size: 16px;
-    line-height: 1.7;
+    font-size: 15px;
+    line-height: 1.75;
     color: rgba(255,255,255,.65);
+}
+/* datazione e luogo dell'opera, sotto il titolo */
+.gallery-modal-body h3:has(+ .gallery-modal-info:not([hidden])) {
+    margin-bottom: 10px;
+}
+.gallery-modal-body p.gallery-modal-info {
+    margin-bottom: 22px;
+    font-size: 12px;
+    line-height: 1.6;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.45);
+}
+.gallery-modal-body p.gallery-modal-info[hidden] {
+    display: none;
 }
 .gallery-modal-nav {
     display: flex;
@@ -5274,4 +5293,115 @@ body { overflow-x: clip; }
     .event-cta {
         transition: none;
     }
+}
+
+/* ======= Logo "Caravaggio 2020" (hero home + banner testimonials) =======
+   Sostituisce la frase "What makes your heart beat?": immagine bianca su trasparente
+   dentro h1/h4 (alt = testo del titolo). */
+.brand-logo {
+    line-height: 0;
+    text-shadow: none;
+}
+.brand-logo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 720px;
+    filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, .35));
+}
+.testimonials .brand-logo {
+    padding-top: 0;
+}
+.testimonials .brand-logo img {
+    max-width: 480px;
+}
+@media (max-width: 575px) {
+    .brand-logo img { max-width: 100%; }
+}
+
+/* ======= Artists: sezione "Nuovi artisti in arrivo" più evidente (portfolio.html) =======
+   Le card segnaposto si staccano dallo sfondo (gradiente + bordo sottile),
+   etichetta più chiara con lineetta sopra, titolo di sezione in bianco. */
+.artists-upcoming-head h3 {
+    color: #fff;
+}
+.artists-upcoming-head h6 {
+    color: rgba(255, 255, 255, .6);
+}
+.artist-card.is-placeholder .artist-card-media {
+    flex-direction: column;
+    gap: 18px;
+    background: linear-gradient(160deg, #2b2b2b 0%, #232323 55%, #1e1e1e 100%);
+    border: 1px solid rgba(255, 255, 255, .12);
+}
+.artist-card.is-placeholder .artist-card-media::before {
+    content: "";
+    width: 40px;
+    height: 1px;
+    background: rgba(255, 255, 255, .5);
+}
+.artist-card.is-placeholder .slide-placeholder-label {
+    font-size: 13px;
+    color: rgba(255, 255, 255, .78);
+}
+
+/* ======= Footer: icone social =======
+   Icona centrata nel cerchio (flex, non line-height), bordo sottile leggibile,
+   tutto il cerchio cliccabile; hover discreto senza salti. */
+.footer-social-link {
+    list-style: none;
+}
+.footer-social-link li,
+.footer-social-link li:hover {
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    line-height: normal;
+    border: 1px solid rgba(255, 255, 255, .25);
+    transform: none;
+    transition: border-color .3s ease;
+}
+.footer-social-link li a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    color: rgba(255, 255, 255, .8);
+    transition: color .3s ease;
+}
+.footer-social-link li .icon-svg {
+    display: block;
+    width: 17px;
+    height: 17px;
+    color: currentColor;
+    vertical-align: initial;
+}
+.footer-social-link li:hover,
+.footer-social-link li:focus-within {
+    border-color: rgba(255, 255, 255, .7);
+}
+.footer-social-link li:hover a,
+.footer-social-link li a:focus-visible {
+    color: #fff;
+    outline: none;
+}
+
+/* ======= About: testo Caravaggio 2020 ======= */
+.about-lead { font-size: 20px; line-height: 1.7em; color: rgba(255, 255, 255, .78); margin-bottom: 30px; }
+.about-closing { position: relative; margin-top: 40px; padding-top: 30px; color: rgba(255, 255, 255, .6); }
+.about-closing::before { content: ""; position: absolute; top: 0; left: 0; width: 40px; height: 1px; background: rgba(255, 255, 255, .35); }
+@media (max-width: 767px) {
+    .about-lead { font-size: 18px; }
+    .about-photo { margin-top: 30px; }
+}
+/* testo lungo leggibile */
+.about-text p { max-width: 62ch; color: #a4a4a4; }
+.about-text p + p { margin-top: 6px; }
+.about-text .about-lead { color: #e4e4e4; }
+.about-text .about-closing { margin-top: 40px; color: #d2d2d2; }
+@media (min-width: 768px) {
+    .about-photo { position: sticky; top: 120px; }
+    .about-photo img { width: 100%; max-height: calc(100vh - 160px); object-fit: cover; object-position: center top; }
 }

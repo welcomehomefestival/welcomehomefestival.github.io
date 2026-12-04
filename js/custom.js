@@ -151,6 +151,23 @@
     }
     initRollingText();
     $(document).ajaxComplete(initRollingText);
+
+    // Voce di menu della pagina corrente: classe .active (stile già nel CSS) + aria-current.
+    // La navbar arriva via .load(), quindi si riallinea anche a ogni ajaxComplete.
+    function markActiveNav() {
+        var pagina = (window.location.pathname.split('/').pop() || 'index.html')
+            .replace(/\.html$/i, '').toLowerCase();
+        $('.navbar-nav .nav-link').each(function () {
+            var href = ($(this).attr('href') || '').split(/[?#]/)[0].split('/').pop()
+                .replace(/\.html$/i, '').toLowerCase();
+            var attiva = href === pagina;
+            $(this).toggleClass('active', attiva);
+            if (attiva) $(this).attr('aria-current', 'page');
+            else $(this).removeAttr('aria-current');
+        });
+    }
+    markActiveNav();
+    $(document).ajaxComplete(markActiveNav);
     $(document).on('mouseenter', '.rolling-text', function () {
         $(this).removeClass('play');
     });

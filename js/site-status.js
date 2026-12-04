@@ -35,7 +35,31 @@
         console.error('[stato sito] DATA_APERTURA non valida: usa il formato "2027-05-20T18:00:00+02:00"');
         apertura = null;
     }
-    var aperturaRaggiunta = !!apertura && Date.now() >= apertura.getTime();
+    // SOLO IN LOCALE (localhost / 127.0.0.1): simulazione della data per provare il sito.
+    //   ?simula-data=2026-12-24                  → il sito si comporta come in quel giorno
+    //   ?simula-data=2026-12-22T23:59:30+01:00   → … o in quel preciso momento
+    //   ?simula-data=off                         → torna all'ora reale
+    // La data resta attiva su localhost (anche in nuove schede) finché non la disattivi.
+    // Sul sito pubblico questo blocco non ha alcun effetto.
+    var spostamento = 0;
+    if (/^(localhost|127\.0\.0\.1)$/.test(window.location.hostname)) {
+        try {
+            var richiesta = (window.location.search.match(/[?&]simula-data=([^&]+)/) || [])[1];
+            if (richiesta) {
+                richiesta = decodeURIComponent(richiesta.replace(/\+/g, '%2B'));
+                if (richiesta === 'off') localStorage.removeItem('wh-simula-data');
+                else localStorage.setItem('wh-simula-data', richiesta);
+            }
+            var simulata = localStorage.getItem('wh-simula-data');
+            if (simulata && !isNaN(new Date(simulata).getTime())) {
+                spostamento = new Date(simulata).getTime() - Date.now();
+                console.info('[stato sito] DATA SIMULATA (solo locale): ' + new Date(simulata).toString());
+            }
+        } catch (e) { /* localStorage non disponibile: nessuna simulazione */ }
+    }
+    var adesso = Date.now() + spostamento;
+
+    var aperturaRaggiunta = !!apertura && adesso >= apertura.getTime();
     var SITO_CHIUSO = String(STATO_SITO).trim().toLowerCase() === "chiuso" && !aperturaRaggiunta;
     var ANTEPRIMA = /[?&]preview\b/.test(window.location.search);
 
@@ -44,7 +68,8 @@
     var contoAttivo = !!apertura && !aperturaRaggiunta && (SITO_CHIUSO || ANTEPRIMA);
     window.WH_STATO_SITO = {
         chiuso: SITO_CHIUSO,
-        apertura: contoAttivo ? apertura.getTime() : null
+        apertura: contoAttivo ? apertura.getTime() : null,
+        spostamento: spostamento   // ms da aggiungere a Date.now() (≠ 0 solo con la simulazione locale)
     };
     // eventsEnd.html mostra il testo "prossima edizione" invece di "edizione terminata"
     if (contoAttivo) document.documentElement.classList.add('wh-countdown');

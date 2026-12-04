@@ -142,6 +142,15 @@ Controlla immagini e link mancanti e la correttezza di `js/events-data.js`
 (segnala per esempio una virgola mancante o una data scritta male).
 Per vedere il sito in locale: `python3 -m http.server` e apri `http://localhost:8000`.
 
+**Simulare una data (solo in locale).** Se il sito è chiuso, in locale vieni portato anche tu alla pagina di chiusura. Per provarlo come sarà in un altro momento aggiungi `?simula-data=` all'indirizzo, una volta sola: resta attiva su localhost (anche in nuove schede) finché non la disattivi.
+- `http://localhost:8000/?simula-data=2026-12-24` → sito come dopo la riapertura
+- `http://localhost:8000/eventsEnd.html?simula-data=2026-12-22T23:59:30+01:00` → conto alla rovescia agli ultimi secondi
+- `http://localhost:8000/?simula-data=off` → torna all'ora reale
+
+> Se il link non funziona, controlla che nella barra degli indirizzi sia rimasta la parte `?simula-data=…` (alcuni terminali tagliano il link al carattere `+`: in quel caso usa la data semplice, es. `2026-12-24`).
+
+Sul sito pubblico questo parametro viene ignorato.
+
 ## Se qualcosa non va
 
 | Problema | Causa probabile |

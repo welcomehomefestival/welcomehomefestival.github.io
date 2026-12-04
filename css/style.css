@@ -4708,9 +4708,24 @@ a.artist-card:not(.is-placeholder):hover .artist-card-media img {
     margin-bottom: 20px;
 }
 .gallery-modal-body p {
-    font-size: 16px;
-    line-height: 1.7;
+    font-size: 15px;
+    line-height: 1.75;
     color: rgba(255,255,255,.65);
+}
+/* datazione e luogo dell'opera, sotto il titolo */
+.gallery-modal-body h3:has(+ .gallery-modal-info:not([hidden])) {
+    margin-bottom: 10px;
+}
+.gallery-modal-body p.gallery-modal-info {
+    margin-bottom: 22px;
+    font-size: 12px;
+    line-height: 1.6;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.45);
+}
+.gallery-modal-body p.gallery-modal-info[hidden] {
+    display: none;
 }
 .gallery-modal-nav {
     display: flex;
@@ -5274,4 +5289,54 @@ body { overflow-x: clip; }
     .event-cta {
         transition: none;
     }
+}
+
+/* ======= Logo "Caravaggio 2020" (hero home + banner testimonials) =======
+   Sostituisce la frase "What makes your heart beat?": immagine bianca su trasparente
+   dentro h1/h4 (alt = testo del titolo). */
+.brand-logo {
+    line-height: 0;
+    text-shadow: none;
+}
+.brand-logo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 720px;
+    filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, .35));
+}
+.testimonials .brand-logo {
+    padding-top: 0;
+}
+.testimonials .brand-logo img {
+    max-width: 480px;
+}
+@media (max-width: 575px) {
+    .brand-logo img { max-width: 100%; }
+}
+
+/* ======= Artists: sezione "Nuovi artisti in arrivo" più evidente (portfolio.html) =======
+   Le card segnaposto si staccano dallo sfondo (gradiente + bordo sottile),
+   etichetta più chiara con lineetta sopra, titolo di sezione in bianco. */
+.artists-upcoming-head h3 {
+    color: #fff;
+}
+.artists-upcoming-head h6 {
+    color: rgba(255, 255, 255, .6);
+}
+.artist-card.is-placeholder .artist-card-media {
+    flex-direction: column;
+    gap: 18px;
+    background: linear-gradient(160deg, #2b2b2b 0%, #232323 55%, #1e1e1e 100%);
+    border: 1px solid rgba(255, 255, 255, .12);
+}
+.artist-card.is-placeholder .artist-card-media::before {
+    content: "";
+    width: 40px;
+    height: 1px;
+    background: rgba(255, 255, 255, .5);
+}
+.artist-card.is-placeholder .slide-placeholder-label {
+    font-size: 13px;
+    color: rgba(255, 255, 255, .78);
 }

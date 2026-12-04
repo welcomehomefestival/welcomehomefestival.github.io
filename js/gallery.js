@@ -18,6 +18,7 @@
     var img = document.getElementById('galleryModalImg');
     var titleEl = document.getElementById('galleryModalTitle');
     var textEl = document.getElementById('galleryModalText');
+    var infoEl = document.getElementById('galleryModalInfo');
     var indexEl = modalEl.querySelector('.gallery-modal-index');
     var current = 0;
     var total = triggers.length;
@@ -51,6 +52,10 @@
         img.src = t.getAttribute('data-full');
         titleEl.textContent = title;
         textEl.textContent = t.getAttribute('data-text') || '';
+        if (infoEl) {
+            infoEl.textContent = t.getAttribute('data-info') || '';
+            infoEl.hidden = !infoEl.textContent;
+        }
         indexEl.textContent = pad(current + 1) + ' / ' + pad(total);
         preload(current + 1);
         preload(current - 1);

@@ -5387,3 +5387,21 @@ body { overflow-x: clip; }
     color: #fff;
     outline: none;
 }
+
+/* ======= About: testo Caravaggio 2020 ======= */
+.about-lead { font-size: 20px; line-height: 1.7em; color: rgba(255, 255, 255, .78); margin-bottom: 30px; }
+.about-closing { position: relative; margin-top: 40px; padding-top: 30px; color: rgba(255, 255, 255, .6); }
+.about-closing::before { content: ""; position: absolute; top: 0; left: 0; width: 40px; height: 1px; background: rgba(255, 255, 255, .35); }
+@media (max-width: 767px) {
+    .about-lead { font-size: 18px; }
+    .about-photo { margin-top: 30px; }
+}
+/* testo lungo leggibile */
+.about-text p { max-width: 62ch; color: #a4a4a4; }
+.about-text p + p { margin-top: 6px; }
+.about-text .about-lead { color: #e4e4e4; }
+.about-text .about-closing { margin-top: 40px; color: #d2d2d2; }
+@media (min-width: 768px) {
+    .about-photo { position: sticky; top: 120px; }
+    .about-photo img { width: 100%; max-height: calc(100vh - 160px); object-fit: cover; object-position: center top; }
+}

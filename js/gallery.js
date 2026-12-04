@@ -62,9 +62,12 @@
     }
 
     // apertura
+    // apertura da tastiera (Invio/Spazio → click con detail 0) o da mouse/touch
+    var apertaDaTastiera = false;
     triggers.forEach(function (t, i) {
         t.setAttribute('data-index', i);
-        t.addEventListener('click', function () {
+        t.addEventListener('click', function (e) {
+            apertaDaTastiera = e.detail === 0;
             show(i);
             modal.show();
         });
@@ -130,10 +133,16 @@
         }
     }, { passive: true });
 
-    // chiusura: azzera zoom e restituisce il focus alla foto aperta
+    // chiusura: azzera zoom. Il focus torna sulla foto (con il suo bordo) solo se la
+    // modale era stata aperta da tastiera; aperta con mouse/touch non resta nessun bordo.
     modalEl.addEventListener('hidden.bs.modal', function () {
         setZoom(false);
-        if (triggers[current]) triggers[current].focus();
+        if (apertaDaTastiera && triggers[current]) {
+            triggers[current].focus();
+        } else if (document.activeElement && document.activeElement !== document.body) {
+            document.activeElement.blur();
+        }
+        apertaDaTastiera = false;
     });
 
     // link diretto a un'opera: gallery.html#NOME-FILE (es. dal carosello della home)

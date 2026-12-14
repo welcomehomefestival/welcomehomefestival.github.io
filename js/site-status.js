@@ -18,7 +18,14 @@
    rovescia; da quel momento il sito è disponibile senza toccare nulla.
    Lascia "" per non usare il conto alla rovescia.
 
-   Anteprima senza cambiare l'interruttore: aggiungi ?preview all'indirizzo
+   ANTEPRIMA a sito chiuso (per vedere le modifiche sul sito pubblicato):
+   aggiungi ?anteprima=s9y7va6f5i a un indirizzo, es.
+   https://welcomehomefestival.github.io/?anteprima=s9y7va6f5i
+   Resta attiva in quel browser (anche cambiando pagina o chiudendo la scheda)
+   con un bollino rosso "ANTEPRIMA · esci" in basso a sinistra;
+   ?anteprima=off (o il bollino) la toglie. Non è una protezione vera:
+   la chiave è nel repository pubblico, serve solo per fare prove.
+   ?preview vale invece solo per la pagina aperta
    (es. /index.html?preview oppure /eventsEnd.html?preview).
 
    Questo file è caricato in modo sincrono nell'<head> di ogni pagina,
@@ -61,7 +68,30 @@
 
     var aperturaRaggiunta = !!apertura && adesso >= apertura.getTime();
     var SITO_CHIUSO = String(STATO_SITO).trim().toLowerCase() === "chiuso" && !aperturaRaggiunta;
-    var ANTEPRIMA = /[?&]preview\b/.test(window.location.search);
+    // anteprima persistente (?anteprima=CHIAVE, vedi in alto) o della sola pagina (?preview)
+    var CHIAVE_ANTEPRIMA = "s9y7va6f5i";
+    var anteprimaSalvata = false;
+    try {
+        var richiestaAnteprima = (window.location.search.match(/[?&]anteprima=([^&]+)/) || [])[1];
+        if (richiestaAnteprima === 'off') localStorage.removeItem('wh-anteprima');
+        else if (richiestaAnteprima === CHIAVE_ANTEPRIMA) localStorage.setItem('wh-anteprima', '1');
+        anteprimaSalvata = localStorage.getItem('wh-anteprima') === '1';
+    } catch (e) { /* localStorage non disponibile: vale solo ?preview */ }
+    var ANTEPRIMA = anteprimaSalvata || /[?&]preview\b/.test(window.location.search);
+    window.WH_ANTEPRIMA = ANTEPRIMA;
+
+    // bollino visibile solo a chi ha attivato l'anteprima persistente
+    if (anteprimaSalvata) {
+        document.addEventListener('DOMContentLoaded', function () {
+            var b = document.createElement('a');
+            b.href = '?anteprima=off';
+            b.textContent = '● ANTEPRIMA' + (SITO_CHIUSO ? ' · sito chiuso' : '') + ' · esci';
+            b.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:99999;padding:8px 14px;border-radius:999px;' +
+                'background:#ff3b30;color:#fff;font:600 11px/1.2 Urbanist,system-ui,sans-serif;letter-spacing:.08em;' +
+                'text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.4)';
+            document.body.appendChild(b);
+        });
+    }
 
     // configurazione letta da eventsEnd.html per il conto alla rovescia
     // (in anteprima il conto compare anche a sito aperto, se la data è futura)

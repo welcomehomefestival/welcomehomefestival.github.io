@@ -119,30 +119,35 @@ var EVENTI = [
         data: "2026-12-23",
         titolo: "The Great Opening",
         evidenza: true,
+        luogo: "Circolo Sannitico, Piazza Gabriele Pepe, 30",
         ora: "19:00",
     },
     {
         data: "2026-12-26",
         titolo: "Musicae Vincit Omnia",
         descrizione: "DJ set con DONPERO + Colazione in mostra",
+        luogo: "Circolo Sannitico, Piazza Gabriele Pepe, 30",
         ora: "11:00",
     },
     {
         data: "2026-12-27",
         titolo: "Francesca Donatone - Violinista",
         descrizione: "Live performance",
+        luogo: "Circolo Sannitico, Piazza Gabriele Pepe, 30",
         ora: "19:00",
     },
     {
         data: "2026-12-28",
         titolo: "È andato tutto bene?",
         descrizione: "Talk con la Dott.ssa Mariangela D'Ambrosio in dialogo con Mino Pasqualone",
+        luogo: "Circolo Sannitico, Piazza Gabriele Pepe, 30",
         ora: "19:00",
     },
     {
         data: "2026-12-29",
         titolo: "A lezione di Storia della Danza",
         descrizione: "Martha Graham: tecnica, mito e scena con dimostrazione dal vivo\nClaudia Celi dialoga con Alisia Ialicicco e ANAM II",
+        luogo: "Circolo Sannitico, Piazza Gabriele Pepe, 30",
         ora: "19:00",
     }
 

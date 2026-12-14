@@ -5161,10 +5161,16 @@ body { overflow-x: clip; }
 .event-row:hover .event-row-title {
     color: #fff;
 }
+/* evento in evidenza (campo "evidenza: true" in events-data.js) */
+.event-row.is-highlight .event-row-title,
+.event-row.is-highlight:hover .event-row-title {
+    color: #e5383b;
+}
 .event-row-desc {
     margin: 0 0 12px;
     color: #aaa;
     line-height: 1.7;
+    white-space: pre-line; /* "\n" nella descrizione = a capo */
 }
 .event-row-meta {
     margin: 0;

@@ -50,7 +50,7 @@
 
     eventi.forEach(function (e) {
         var parti = e.data.split('-');
-        var li = el('li', 'event-row wow fadeInUp');
+        var li = el('li', 'event-row wow fadeInUp' + (e.evidenza === true ? ' is-highlight' : ''));
 
         var time = el('time', 'event-row-date');
         time.setAttribute('datetime', e.data);

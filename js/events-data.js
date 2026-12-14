@@ -10,7 +10,9 @@
    Campi (solo "data" e "titolo" sono obbligatori):
      data:        "AAAA-MM-GG"  es. "2027-05-26"
      titolo:      "Opening"
-     descrizione: testo sotto il titolo (curatela, relatori, ...)
+     descrizione: testo sotto il titolo (curatela, relatori, ...);
+                  \n = va a capo, es. "Prima riga\nSeconda riga"
+     evidenza:    true → titolo in rosso (es. l'inaugurazione)
      luogo:       "Circolo Sannitico, Piazza Pepe"
      ora:         "19:00"  (testo libero, es. "18:00 - 19:00 - 20:00")
      nota:        avviso in evidenza, es. "Evento gratuito su registrazione"
@@ -81,7 +83,7 @@ var EVENTI = [
     {
         data: "2026-05-31",
         titolo: "Occhi di Velo",
-        descrizione: "Performance site specific di Alisia Lalicicco",
+        descrizione: "Performance site specific di Alisia Ialicicco",
         luogo: "Circolo Sannitico, Piazza Pepe",
         ora: "18:00 - 19:00 - 20:00",
     },
@@ -110,6 +112,38 @@ var EVENTI = [
         nota: "Evento gratuito su registrazione",
         avviso: "Vietato l'ingresso ai minori di 18 anni",
         iscrizione: "https://www.eventbrite.com/e/la-moto-tickets-1989775420847?aff=oddtdtcreator",
+    },
+
+    /* ---------- Edizione dicembre 2026 ---------- */
+    {
+        data: "2026-12-23",
+        titolo: "The Great Opening",
+        evidenza: true,
+        ora: "19:00",
+    },
+    {
+        data: "2026-12-26",
+        titolo: "Musicae Vincit Omnia",
+        descrizione: "DJ set con DONPERO + Colazione in mostra",
+        ora: "11:00",
+    },
+    {
+        data: "2026-12-27",
+        titolo: "Francesca Donatone - Violinista",
+        descrizione: "Live performance",
+        ora: "19:00",
+    },
+    {
+        data: "2026-12-28",
+        titolo: "È andato tutto bene?",
+        descrizione: "Talk con la Dott.ssa Mariangela D'Ambrosio in dialogo con Mino Pasqualone",
+        ora: "19:00",
+    },
+    {
+        data: "2026-12-29",
+        titolo: "A lezione di Storia della Danza",
+        descrizione: "Martha Graham: tecnica, mito e scena con dimostrazione dal vivo\nClaudia Celi dialoga con Alisia Ialicicco e ANAM II",
+        ora: "19:00",
     }
 
 ];

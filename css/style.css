@@ -4451,16 +4451,27 @@ a.artist-card:not(.is-placeholder):hover .artist-card-media img {
         max-width: 420px;
     }
 }
-/* dispositivi senza hover (smartphone/tablet): mostra subito nome e ruolo */
+/* dispositivi senza hover (smartphone/tablet): nome e ruolo compaiono durante lo scroll,
+   quando la card è al centro dello schermo (.is-inview, da teamScrollReveal in custom.js).
+   Se lo script non parte (manca .team-scroll-reveal) restano sempre visibili. */
 @media (hover: none) {
-    .team-grid .item .bg {
+    .team-grid:not(.team-scroll-reveal) .item .bg,
+    .team-grid .item.is-inview .bg {
         opacity: 1;
     }
-    .team-grid .item .con span {
+    .team-grid:not(.team-scroll-reveal) .item .con span,
+    .team-grid .item.is-inview .con span {
         transform: translateY(0%);
     }
-    .team-grid .item .img img {
+    .team-grid:not(.team-scroll-reveal) .item .img img,
+    .team-grid .item.is-inview .img img {
         filter: grayscale(1) brightness(1);
+    }
+    .team-grid .item.is-inview .img img {
+        scale: 1.1;
+    }
+    .team-grid .item.is-inview .con::after {
+        transform: translate(-50%, -50%) scaleX(1);
     }
 }
 @media (prefers-reduced-motion: reduce) {

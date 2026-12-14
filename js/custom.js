@@ -816,6 +816,23 @@
     $(document).on('click', '.btn-link', function () {
         $(this).toggleClass('active');
     });
+
+    // Team (team.html): sui dispositivi senza hover (smartphone/tablet) nome e ruolo
+    // compaiono, con la stessa animazione dell'hover, quando la card arriva al centro
+    // dello schermo durante lo scroll, e scompaiono quando esce. Su pc resta l'hover.
+    // Senza JS o senza IntersectionObserver il CSS li mostra sempre (vedi .team-scroll-reveal).
+    (function teamScrollReveal() {
+        var grid = document.querySelector('.team-grid');
+        if (!grid || !('IntersectionObserver' in window) ||
+            !window.matchMedia('(hover: none)').matches) return;
+        grid.classList.add('team-scroll-reveal');
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                e.target.classList.toggle('is-inview', e.isIntersecting);
+            });
+        }, { rootMargin: '-35% 0px -35% 0px' });   // fascia centrale dello schermo (30%)
+        grid.querySelectorAll('.item').forEach(function (item) { io.observe(item); });
+    }());
     
     
     

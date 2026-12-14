@@ -1,2 +1,5 @@
 /.idea/
 .DS_Store
+
+# File sorgente (GIMP ecc.), non pubblicati
+_sorgenti/

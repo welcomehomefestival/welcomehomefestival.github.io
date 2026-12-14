@@ -118,8 +118,18 @@ Con `""` il conto alla rovescia non compare e il sito resta chiuso finché non r
 
 > Il conto alla rovescia usa l'orologio del dispositivo di chi visita: se è sbagliato di qualche minuto, per quella persona l'apertura avviene con lo stesso scarto.
 
-### Anteprima senza cambiare lo stato
-Aggiungi `?preview` all'indirizzo:
+### Vedere il sito pubblicato mentre è chiuso (anteprima)
+Apri una volta questo indirizzo:
+`https://welcomehomefestival.github.io/?anteprima=s9y7va6f5i`
+
+- Da quel momento, **in quel browser**, il sito si vede normale anche se è chiuso: puoi cambiare pagina, chiudere la scheda e tornare.
+- In basso a sinistra compare un bollino rosso "● ANTEPRIMA · sito chiuso · esci": lo vedi solo tu.
+- Per uscire clicca il bollino oppure apri `https://welcomehomefestival.github.io/?anteprima=off`.
+- Su ogni dispositivo (telefono, altro browser) va aperto il link una volta.
+- Non è una protezione vera: la chiave è scritta in `js/site-status.js` (repository pubblico). Serve solo per controllare le modifiche. Per cambiarla modifica `CHIAVE_ANTEPRIMA` in quel file.
+
+### Anteprima di una sola pagina
+Aggiungi `?preview` all'indirizzo (vale solo per la pagina aperta):
 - con il sito **chiuso**: `https://welcomehomefestival.github.io/index.html?preview` mostra il sito normale;
 - con il sito **aperto**: `https://welcomehomefestival.github.io/eventsEnd.html?preview` mostra la pagina di chiusura (con il conto alla rovescia se `DATA_APERTURA` è già una data futura: utile per provarlo prima di chiudere).
 

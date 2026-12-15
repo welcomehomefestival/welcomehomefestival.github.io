@@ -124,7 +124,7 @@ var EVENTI = [
     },
     {
         data: "2026-12-26",
-        titolo: "Musicae Vincit Omnia",
+        titolo: "Musica Vincit Omnia",
         descrizione: "DJ set con DONPERO + Colazione in mostra",
         luogo: "Circolo Sannitico, Piazza Gabriele Pepe, 30",
         ora: "11:00",

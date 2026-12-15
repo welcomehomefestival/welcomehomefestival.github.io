@@ -123,6 +123,13 @@ var EVENTI = [
         ora: "19:00",
     },
     {
+        data: "2026-12-24",
+        titolo: "Silent Night, Holy Night",
+        descrizione: "Visita notturna della mostra",
+        luogo: "Circolo Sannitico, Piazza Gabriele Pepe, 30",
+        ora: "23:59",
+    },
+    {
         data: "2026-12-26",
         titolo: "Musica Vincit Omnia",
         descrizione: "DJ set con DONPERO + Colazione in mostra",

@@ -2,9 +2,8 @@
 
 [ Custom settings ]
 
-1. ScrollIt
-2. ScrollIt Menu click for onepage
-3. Preloader
+(le sezioni 1-3 – ScrollIt, menu onepage, Preloader – sono state rimosse; resta la numerazione originale)
+Lazy background (whLazyBackground)
 4. Navbar scrolling background
 5. Close navbar-collapse when a clicked
 6. Rolling text
@@ -40,67 +39,27 @@
     var wind = $(window);
     var svgPrev = '<svg class="icon-svg icon-angle-left" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="1em" height="1em"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg>', svgNext = '<svg class="icon-svg icon-angle-right" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="1em" height="1em"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>';
     
-    /*----------------------------------------------------
-      1. ScrollIt
-    ----------------------------------------------------*/
-    $.scrollIt({
-        upKey: 38, // key code to navigate to the next section
-        downKey: 40, // key code to navigate to the previous section
-        easing: 'swing', // the easing function for animation
-        scrollTime: 600, // animation duration
-        activeClass: 'active', // class for active nav item
-        onPageChange: null,
-        topOffset: -100 // offset for fixed header
-    });
-    
-    /*----------------------------------------------------
-      2. ScrollIt Menu click for onepage
-    ----------------------------------------------------*/
-    $('a[data-scroll-nav]').on('click', function (e) {
-        var href = $(this).attr('href');
-        if (href && href !== "#" && href !== "javascript:void(0)") {
+    // Sfondo caricato solo quando l'elemento si avvicina alla viewport (es. banner testimonials in fondo)
+    window.whLazyBackground = function (elements) {
+        var list = elements && elements.jquery ? elements.toArray() : Array.prototype.slice.call(elements || []);
+        function set(el) {
+            el.style.backgroundImage = 'url(' + el.getAttribute('data-background') + ')';
+        }
+        if (!('IntersectionObserver' in window)) {
+            list.forEach(set);
             return;
         }
-        e.preventDefault();
-        var target = parseInt($(this).attr('data-scroll-nav'), 10);
-        var targetSection = $('[data-scroll-index="' + target + '"]');
-        if (targetSection.length) {
-            $('html, body').animate({
-                scrollTop: targetSection.offset().top - 100
-            }, 600);
-        }
-        // Close mobile menu for onepage
-        if ($('.navbar-collapse').hasClass('show')) {
-            $('.navbar-collapse').collapse('hide');
-        }
-    });
-    
-
-    /*----------------------------------------------------
-      3. Preloader
-    ----------------------------------------------------*/
-    var CustomApp = {
-        init: function () {
-            this.handlePreloader();
-        }
-        , handlePreloader: function () {
-            // Kapanma koşulları: DOM hazır olunca, max 2 sn fallback
-            $(document).ready(function () {
-                $("#preloader").fadeOut(300);
-                $(".preloader-bg").delay(150).fadeOut(300);
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    set(entry.target);
+                    io.unobserve(entry.target);
+                }
             });
-            // Ek güvenlik için max 2 saniye fallback
-            setTimeout(function () {
-                $("#preloader").fadeOut(300);
-                $(".preloader-bg").delay(150).fadeOut(300);
-            }, 1200);
-        }
+        }, { rootMargin: '600px 0px' });
+        list.forEach(function (el) { io.observe(el); });
     };
-    $(document).ready(function () {
-        CustomApp.init();
-    });
-     
-        
+
     /*----------------------------------------------------
       4. Navbar scrolling background
     ----------------------------------------------------*/

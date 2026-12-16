@@ -120,18 +120,18 @@ Con `""` il conto alla rovescia non compare e il sito resta chiuso finché non r
 
 ### Vedere il sito pubblicato mentre è chiuso (anteprima)
 Apri una volta questo indirizzo:
-`https://welcomehomefestival.github.io/?anteprima=s9y7va6f5i`
+`https://www.welcomehomefestival.it/?anteprima=s9y7va6f5i`
 
 - Da quel momento, **in quel browser**, il sito si vede normale anche se è chiuso: puoi cambiare pagina, chiudere la scheda e tornare.
 - In basso a sinistra compare un bollino rosso "● ANTEPRIMA · sito chiuso · esci": lo vedi solo tu.
-- Per uscire clicca il bollino oppure apri `https://welcomehomefestival.github.io/?anteprima=off`.
+- Per uscire clicca il bollino oppure apri `https://www.welcomehomefestival.it/?anteprima=off`.
 - Su ogni dispositivo (telefono, altro browser) va aperto il link una volta.
 - Non è una protezione vera: la chiave è scritta in `js/site-status.js` (repository pubblico). Serve solo per controllare le modifiche. Per cambiarla modifica `CHIAVE_ANTEPRIMA` in quel file.
 
 ### Anteprima di una sola pagina
 Aggiungi `?preview` all'indirizzo (vale solo per la pagina aperta):
-- con il sito **chiuso**: `https://welcomehomefestival.github.io/index.html?preview` mostra il sito normale;
-- con il sito **aperto**: `https://welcomehomefestival.github.io/eventsEnd.html?preview` mostra la pagina di chiusura (con il conto alla rovescia se `DATA_APERTURA` è già una data futura: utile per provarlo prima di chiudere).
+- con il sito **chiuso**: `https://www.welcomehomefestival.it/index.html?preview` mostra il sito normale;
+- con il sito **aperto**: `https://www.welcomehomefestival.it/eventsEnd.html?preview` mostra la pagina di chiusura (con il conto alla rovescia se `DATA_APERTURA` è già una data futura: utile per provarlo prima di chiudere).
 
 ### Prima di chiudere
 Controlla il testo di `eventsEnd.html`: ci sono due versioni, e la pagina mostra da sola quella giusta.

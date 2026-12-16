@@ -1,7 +1,7 @@
 /* ------------------------------------------------
 1. General style
 2. Owl-Theme custom style
-3. Preloader style
+3. Animazioni WOW (ex Preloader)
 4. Cursor & Drag style
 5. Navbar style
 6. Header style
@@ -497,83 +497,13 @@ input[type="checkbox"] {
 }
 
 
-/* ======= Preloader style ======= */
-.preloader-bg,
-#preloader {
-    position: fixed;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    background: #1b1b1b;
-    z-index: 999999;
-}
-#preloader {
-    display: table;
-    table-layout: fixed;
-}
-#preloader-status {
-    display: table-cell;
-    vertical-align: middle;
-}
-.preloader-position {
-    position: relative;
-    margin: 0 auto;
-    text-align: center;
-    -webkit-box-sizing: border-box;
-    -moz-box-sizing: border-box;
-    -ms-box-sizing: border-box;
-    -o-box-sizing: border-box;
-    box-sizing: border-box;
-}
-.loader {
-    position: relative;
-    width: 80px;
-    height: 80px;
-    left: 50%;
-    top: auto;
-    margin-left: -40px;
-    margin-top: 2px;
-    -webkit-animation: rotate 1s infinite linear;
-    -moz-animation: rotate 1s infinite linear;
-    -ms-animation: rotate 1s infinite linear;
-    -o-animation: rotate 1s infinite linear;
-    animation: rotate 1s infinite linear;
-    border: 2px solid #282828;
-    -webkit-border-radius: 50%;
-    -moz-border-radius: 50%;
-    -ms-border-radius: 50%;
-    -o-border-radius: 50%;
-    border-radius: 50%;
-}
-.loader span {
-    position: absolute;
-    width: 80px;
-    height: 80px;
-    top: -2px;
-    left: -2px;
-    border: 2px solid transparent;
-    border-top: 2px solid #fff;
-    -webkit-border-radius: 50%;
-    -moz-border-radius: 50%;
-    -ms-border-radius: 50%;
-    -o-border-radius: 50%;
-    border-radius: 50%;
-}
-@-webkit-keyframes rotate {
-    0% {
-        -webkit-transform: rotate(0deg);
-    }
-    100% {
-        -webkit-transform: rotate(360deg);
-    }
-}
-@keyframes rotate {
-    0% {
-        transform: rotate(0deg);
-    }
-    100% {
-        transform: rotate(360deg);
-    }
+/* ======= Animazioni WOW (ex Preloader style) =======
+   Preloader rimosso (prestazioni). Per evitare che gli elementi .wow compaiano,
+   spariscano e poi si animino, li nasconde finché WOW non li mostra (WOW imposta
+   visibility inline). La classe "js" la mette js/site-status.js nell'<head>:
+   senza JavaScript gli elementi restano visibili. */
+.js .wow {
+    visibility: hidden;
 }
 
 

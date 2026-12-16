@@ -20,7 +20,7 @@
 
    ANTEPRIMA a sito chiuso (per vedere le modifiche sul sito pubblicato):
    aggiungi ?anteprima=s9y7va6f5i a un indirizzo, es.
-   https://welcomehomefestival.github.io/?anteprima=s9y7va6f5i
+   https://www.welcomehomefestival.it/?anteprima=s9y7va6f5i
    Resta attiva in quel browser (anche cambiando pagina o chiudendo la scheda)
    con un bollino rosso "ANTEPRIMA · esci" in basso a sinistra;
    ?anteprima=off (o il bollino) la toglie. Non è una protezione vera:
@@ -33,6 +33,9 @@
 ------------------------------------------------------------------- */
 (function () {
     'use strict';
+
+    // classe js: il CSS nasconde gli elementi .wow finché WOW non li anima (vedi style.css); senza JS restano visibili
+    document.documentElement.classList.add('js');
 
     var STATO_SITO = "chiuso";        // "disponibile" | "chiuso"
     var DATA_APERTURA = "2026-12-23T00:00:00+01:00";  // es. "2027-05-20T18:00:00+02:00" oppure ""
@@ -104,8 +107,8 @@
     // eventsEnd.html mostra il testo "prossima edizione" invece di "edizione terminata"
     if (contoAttivo) document.documentElement.classList.add('wh-countdown');
 
-    // Percorsi assoluti dalla radice: il sito è servito da GitHub Pages su
-    // welcomehomefestival.github.io (root). Funzionano anche dalla 404.html,
+    // Percorsi assoluti dalla radice: il sito è servito da GitHub Pages alla radice
+    // di www.welcomehomefestival.it (dominio personalizzato, file CNAME). Funzionano anche dalla 404.html,
     // che GitHub Pages mostra a qualsiasi indirizzo, anche in sottocartelle.
     var PAGINA_CHIUSURA = '/eventsEnd.html';
     var HOME = '/';

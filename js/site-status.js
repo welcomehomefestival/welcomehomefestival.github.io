@@ -38,7 +38,7 @@
     document.documentElement.classList.add('js');
 
     var STATO_SITO = "chiuso";        // "disponibile" | "chiuso"
-    var DATA_APERTURA = "2026-12-23T00:00:00+01:00";  // es. "2027-05-20T18:00:00+02:00" oppure ""
+    var DATA_APERTURA = "2026-12-23T19:00:00+01:00";  // es. "2027-05-20T18:00:00+02:00" oppure ""
 
     var apertura = DATA_APERTURA ? new Date(DATA_APERTURA) : null;
     if (apertura && isNaN(apertura.getTime())) {

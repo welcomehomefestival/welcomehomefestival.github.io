@@ -6,7 +6,7 @@ Sito statico del festival di fotografia contemporanea Welcome Home (Campobasso),
 - Template "Gloom" (DuruThemes): Bootstrap 5, jQuery 3.7, Owl Carousel, Isotope, Magnific Popup, WOW, Splitting. Nessun build step.
 - Pagine attive: `index`, `about`, `events`, `eventsEnd`, `portfolio` (Artists), `gallery` (masonry a colonne CSS di opere di Mino; miniature in `images/gallery/thumbs/`, foto grandi in `images/gallery/`; modale Bootstrap con zoom gestita da `js/gallery.js`; titoli/datazione-luogo/testi negli attributi `data-title`/`data-info`/`data-text`; istruzioni nel commento HTML), `team`, `contact`, `404`, `temporary`. `unusedPages/` = demo del template: non toccare.
 - `navbar.html`, `footer.html`, `testimonials.html` sono frammenti caricati con jQuery `.load()` in ogni pagina → menu/footer si modificano solo lì. In locale serve un server: `python3 -m http.server`.
-- Stile: `css/style.css` (~4.400 righe, sezioni con intestazione `/* ======= Nome style ======= */`; media query in fondo nella sezione "Media Query style"). CSS dei plugin: `css/plugins.min.css` è GENERATO (Bootstrap + solo fadeIn/fadeInUp di animate) con `bash .claude/scripts/build-plugins-css.sh` dai sorgenti in `css/plugins/`: non modificarlo a mano. Owl CSS/JS solo in `index.html`.
+- Stile: `css/style.css` (~4.400 righe, sezioni con intestazione `/* ======= Nome style ======= */`; media query in fondo nella sezione "Media Query style"). CSS dei plugin: `css/plugins.min.css` è GENERATO (Bootstrap ridotto alle sole classi usate in pagine/frammenti/JS da `.claude/scripts/purge-bootstrap.py` + solo fadeIn/fadeInUp di animate) con `bash .claude/scripts/build-plugins-css.sh` dai sorgenti in `css/plugins/`: non modificarlo a mano. **Se usi in una pagina una classe Bootstrap nuova (es. `d-flex`, `col-lg-3`), rilancia lo script**, altrimenti resta senza stile. Owl CSS/JS solo in `index.html`.
 - JS: `js/custom.js` (template, sezioni numerate nell'indice iniziale); `js/plugins/` librerie. Le chiamate ai plugin in custom.js sono protette (`if ($.fn.X)`). Icone: SVG inline `.icon-svg .icon-NOME` (niente font di icone). La voce di menu della pagina corrente riceve `.active` + `aria-current` da `markActiveNav()` in custom.js. Titolo hero home e banner testimonials = logo `images/caravaggio-2020.webp` (classe `.brand-logo`).
 - Immagini: WebP, max 2000 px lato lungo. Nuove immagini: `cwebp -q 80 -m 6 -metadata none -resize <w> 0` (ImageMagick qui non ha i decoder; per le dimensioni usa `sips -g pixelWidth -g pixelHeight`).
 
@@ -19,6 +19,9 @@ Sito statico del festival di fotografia contemporanea Welcome Home (Campobasso),
 
 ## Lettura efficiente dei file grandi
 Non leggere per intero `css/style.css`, `js/custom.js` o `events.html`: trova la sezione con Grep (`-n`) e leggi solo l'intervallo di righe necessario.
+
+## SEO
+- Ogni pagina ha title, description, canonical e Open Graph propri (immagine `images/og-caravaggio-2020.jpg`, 1200×630). `sitemap.xml` (pagine pubbliche: aggiornala se ne aggiungi una) e `robots.txt` (esclude `unusedPages/` e `temporary.html`).
 
 ## Verifica
 `bash .claude/scripts/check-site.sh` → riferimenti locali mancanti (immagini, CSS, JS, link). Eseguilo dopo ogni modifica a percorsi o markup.

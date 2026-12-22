@@ -1,0 +1,7 @@
+# Welcome Home Festival – https://www.welcomehomefestival.it
+User-agent: *
+# pagine demo del template e pagine di servizio: da non indicizzare
+Disallow: /unusedPages/
+Disallow: /temporary.html
+
+Sitemap: https://www.welcomehomefestival.it/sitemap.xml

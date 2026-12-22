@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Pagine pubbliche del sito. Se aggiungi una pagina, aggiungi qui un blocco <url>. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.welcomehomefestival.it/</loc></url>
+  <url><loc>https://www.welcomehomefestival.it/about.html</loc></url>
+  <url><loc>https://www.welcomehomefestival.it/events.html</loc></url>
+  <url><loc>https://www.welcomehomefestival.it/portfolio.html</loc></url>
+  <url><loc>https://www.welcomehomefestival.it/gallery.html</loc></url>
+  <url><loc>https://www.welcomehomefestival.it/team.html</loc></url>
+  <url><loc>https://www.welcomehomefestival.it/contact.html</loc></url>
+</urlset>

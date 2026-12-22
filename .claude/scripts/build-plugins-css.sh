@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 # Genera css/plugins.min.css: un unico file al posto dei 10 @import di css/plugins.css.
-# Contiene: Bootstrap (completo) + da animate.css solo .animated, fadeIn, fadeInUp
-# (le uniche animazioni usate da WOW nel sito).
+# Contiene: Bootstrap RIDOTTO alle classi usate dal sito (purge-bootstrap.py) + da
+# animate.css solo .animated, fadeIn, fadeInUp (le uniche animazioni usate da WOW).
 # Owl Carousel NON è incluso: è caricato a parte solo in index.html.
 #
 # Uso: bash .claude/scripts/build-plugins-css.sh
-# Da rilanciare solo se si aggiorna un plugin o si inizia a usare un'altra animazione
+# Da rilanciare se si aggiorna un plugin, se si usa una classe Bootstrap nuova in
+# una pagina (es. d-flex, col-lg-4: altrimenti non ha stile) o un'altra animazione
 # di animate.css (aggiungerla alla lista ANIMAZIONI qui sotto).
 set -euo pipefail
 cd "$(dirname "$0")/../.."
@@ -15,9 +16,9 @@ OUT=css/plugins.min.css
 
 {
   echo "/* plugins.min.css – GENERATO da .claude/scripts/build-plugins-css.sh: non modificare a mano */"
-  echo "/* Bootstrap v5 (MIT) */"
-  # rimuove il riferimento alla source map (file non presente nel progetto)
-  perl -0pe 's{/\*#\s*sourceMappingURL=[^*]*\*/}{}g' css/plugins/bootstrap.min.css
+  echo "/* Bootstrap v5 (MIT), ridotto alle classi usate dal sito */"
+  # commenti e source map vengono tolti dallo script
+  python3 -I .claude/scripts/purge-bootstrap.py . css/plugins/bootstrap.min.css
   echo
   echo "/* Animate.css – Dan Eden (MIT): estratto con .animated + $ANIMAZIONI */"
   ANIMAZIONI="$ANIMAZIONI" perl -0ne '

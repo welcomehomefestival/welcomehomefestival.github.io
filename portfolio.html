@@ -23,7 +23,7 @@
     <link rel="apple-touch-icon" href="images/favicon-180.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&family=Urbanist:wght@400..900&display=swap" rel="stylesheet">
     <!-- interruttore "sito chiuso": vedi js/site-status.js -->
     <script src="/js/site-status.js"></script>
     <link rel="stylesheet" href="css/plugins.min.css">
@@ -83,13 +83,14 @@
                   1. Duplica una card segnaposto qui sotto.
                   2. Togli la classe "is-placeholder" e gli attributi aria-disabled / tabindex.
                   3. Sostituisci <span class="slide-placeholder-label">…</span> con
-                     <img src="images/portfolio/NOME.webp" alt="Opera di NOME COGNOME" loading="lazy">
+                     <img src="images/portfolio/NOME.webp" alt="Opera di NOME COGNOME" width="L" height="A" loading="lazy">
+                     (L e A = larghezza e altezza in pixel della foto: sips -g pixelWidth -g pixelHeight images/portfolio/NOME.webp)
                   4. Aggiungi href="https://..." sull'<a> e il blocco <div class="artist-card-body"> con nome (h4) e disciplina (p), come nell'esempio.
                   Esempio di card attiva:
                   <div class="col-lg-4 col-md-6 mb-30">
                       <a href="https://www.instagram.com/..." target="_blank" rel="noopener" class="artist-card">
                           <div class="artist-card-media img-grayscale">
-                              <img src="images/portfolio/NOME.webp" alt="Opera di NOME COGNOME" loading="lazy">
+                              <img src="images/portfolio/NOME.webp" alt="Opera di NOME COGNOME" width="L" height="A" loading="lazy">
                           </div>
                           <div class="artist-card-body">
                               <h4>Nome Cognome</h4>

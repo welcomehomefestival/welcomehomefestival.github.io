@@ -5242,6 +5242,242 @@ body { overflow-x: clip; }
     }
 }
 
+/* ======= Partner style (partner.html) =======
+   Hero con loghi su riquadro bianco, fascia citazione, risorse in card cliccabili. */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+/* Hero: testo a sinistra, loghi a destra (sotto il testo su mobile) */
+.partner-hero .row {
+    align-items: flex-end;
+}
+.partner-logos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 40px;
+}
+.partner-logos-label {
+    flex: 0 0 100%;
+    margin: 0;
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.5);
+}
+/* Riquadro bianco aderente al logo: altezza fissa, larghezza = quella del logo */
+.partner-logo {
+    flex: 0 0 auto;
+    height: 110px;
+    padding: 10px;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.partner-logo img {
+    display: block;
+    width: auto;
+    height: 100%;
+    max-width: none;
+}
+
+/* Fascia citazione a tutta larghezza */
+.partner-quote-band {
+    padding: 60px 0;
+    background: rgba(255,255,255,.03);
+    border-top: 1px solid rgba(255,255,255,.08);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    text-align: center;
+}
+.partner-quote {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0;
+    border: 0;
+}
+.partner-quote::before {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 2px;
+    margin: 0 auto 30px;
+    background: #e5383b;
+}
+.partner-quote p {
+    margin: 0 0 24px;
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 4.5vw, 48px);
+    line-height: 1.15;
+    color: #fff;
+}
+.partner-quote-source {
+    max-width: 640px;
+    margin: 0 auto;
+    font-size: 14px;
+    line-height: 1.7;
+    color: rgba(255,255,255,.5);
+}
+.partner-quote-source cite {
+    font-style: italic;
+    color: rgba(255,255,255,.7);
+}
+.partner-lead {
+    max-width: 700px;
+    margin: 40px auto 0;
+    font-size: 19px;
+    line-height: 1.7;
+    color: #ddd;
+}
+
+/* Risorse a card */
+.resource-header {
+    margin-bottom: 40px;
+}
+.resource-intro {
+    margin: 0;
+    color: rgba(255,255,255,.6);
+}
+.resource-heading--second {
+    margin-top: 50px;
+}
+.resource-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.resource-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 28px;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 10px;
+    background: rgba(255,255,255,.02);
+    transition: border-color .3s ease, transform .3s ease, background-color .3s ease;
+}
+.resource-card:hover,
+.resource-card:focus-within {
+    border-color: #e5383b;
+    background: rgba(255,255,255,.045);
+    transform: translateY(-4px);
+}
+.resource-card:focus-within {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+.resource-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 24px;
+}
+.resource-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #e5383b;
+}
+.resource-year {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.5);
+}
+.resource-title {
+    margin: 0 0 12px;
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    line-height: 1.35;
+    color: #fff;
+    overflow-wrap: anywhere;
+}
+.resource-desc {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: rgba(255,255,255,.55);
+}
+.resource-link {
+    margin-top: auto;
+    padding-top: 24px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #fff;
+}
+.resource-link::before { /* link esteso a tutta la card */
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+.resource-link::after {
+    content: "\2192";
+    display: inline-block;
+    margin-left: 8px;
+    transition: transform .3s ease;
+}
+.resource-card:hover .resource-link::after,
+.resource-card:focus-within .resource-link::after {
+    transform: translateX(6px);
+}
+.resource-link:focus {
+    outline: none; /* l'evidenziazione è sulla card (:focus-within) */
+}
+
+@media screen and (min-width: 576px) {
+    .resource-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media screen and (min-width: 768px) {
+    .partner-quote-band {
+        padding: 100px 0;
+    }
+    .partner-logos {
+        margin-top: 0;
+    }
+    .partner-logo {
+        height: 130px;
+    }
+    .resource-heading--second {
+        margin-top: 80px;
+    }
+}
+@media screen and (min-width: 992px) {
+    .resource-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .resource-grid--sites {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .resource-card,
+    .resource-link::after {
+        transition: none;
+    }
+    .resource-card:hover,
+    .resource-card:focus-within {
+        transform: none;
+    }
+    .resource-card:hover .resource-link::after,
+    .resource-card:focus-within .resource-link::after {
+        transform: none;
+    }
+}
+
 /* ======= Logo "Caravaggio 2020" (hero home + banner testimonials) =======
    Sostituisce la frase "What makes your heart beat?": immagine bianca su trasparente
    dentro h1/h4 (alt = testo del titolo). */
